@@ -426,3 +426,21 @@ body main#main{padding-bottom:calc(var(--nav-h) + 150px + env(safe-area-inset-bo
 @media(max-width:380px){[data-training-v13=true] #main,#main{padding-inline:21px}.c17{padding-inline:15px}}
 /* iOS softens whatever sits right under the status bar of an installed app: keep titles and buttons below that strip. */
 @media (display-mode:standalone){body:has(.live17) .topbar,body:has(.live17) #backup-status-v12{display:none}body:has(.live17) #main{padding-top:0}.topbar{height:auto;padding-top:calc(28px + env(safe-area-inset-top,0px))}body[data-training-v13=true]:has(.logger-session-top) .topbar{padding-top:calc(24px + env(safe-area-inset-top,0px))}.live17{padding-top:calc(24px + env(safe-area-inset-top,0px))}.logger-workout-top{padding-top:26px}body.focus-workout main{padding-top:calc(28px + env(safe-area-inset-top,0px))}.sheet.planner-fullscreen{padding-top:calc(27px + env(safe-area-inset-top,0px))}.planner-appbar{top:calc(-27px - env(safe-area-inset-top,0px));margin-top:calc(-27px - env(safe-area-inset-top,0px));padding-top:calc(29px + env(safe-area-inset-top,0px))}}
+/* One short fade when the tab really changes. Redrawing the same screen never animates, and nothing moves or blurs the page. */
+.page-enter{animation:tabIn .17s ease-out both!important}@keyframes tabIn{from{opacity:.25}to{opacity:1}}
+.screen:not(.page-enter) :is(.stagger>*,.continuity-home,.session-warmup-card,.focus-exercise-card,.week-day-editor,.proposal-row,.v13-run-chart i,.v13-next-target){animation:none!important}
+#modal-backdrop{backdrop-filter:none;-webkit-backdrop-filter:none;background:#050403d9;animation:dimIn .16s ease-out}@keyframes dimIn{from{opacity:0}to{opacity:1}}
+.sheet{overscroll-behavior:contain}.sheet-enter{animation:sheetUp .2s cubic-bezier(.2,.8,.3,1)}@keyframes sheetUp{from{transform:translateY(28px)}to{transform:none}}
+#bottom-nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Backup state on the seal: green stored online, orange on its way, red needs attention. */
+body{--bk:#F2A33A}body[data-backup=ok]{--bk:#45C97B}body[data-backup=bad]{--bk:#FF4B3E}
+.topbar .avatar-btn,.live17 .seal-bk{box-shadow:0 0 0 2.5px #0D0C0A,0 0 0 5px var(--bk);transition:box-shadow .25s}
+.topbar .avatar-btn{margin-inline-end:5px}.live17 .seal-bk{flex:none;width:30px;height:30px;min-height:30px;padding:0;border:0;border-radius:6px;background:#9E2F24;color:#F4EEE2;font:700 15px/1 var(--mx-serif);position:relative}.live17 .seal-bk:after{content:"";position:absolute;inset:-8px}
+body[data-backup=busy] :is(.topbar .avatar-btn,.live17 .seal-bk){animation:bkPulse 1.5s ease-in-out infinite}@keyframes bkPulse{50%{box-shadow:0 0 0 2.5px #0D0C0A,0 0 0 5px #F2A33Ab0}}
+@media(prefers-reduced-motion:reduce){body[data-backup=busy] :is(.topbar .avatar-btn,.live17 .seal-bk){animation:none!important}}
+html,body{scroll-behavior:auto!important}.stagger>*{animation:none!important}
+#backup-status-v12,#backup-status-v12 span{color:var(--bk)!important;min-height:0}
+/* Taps: iOS only reports a press on something it considers pressable, and the last control must clear the timer and the open-workout strip. */
+[data-action],[data-tab],summary,label{cursor:pointer;touch-action:manipulation}
+body:has(#active-session-v11:not([hidden])) main#main{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 230px)}
+[data-action="v152-category-point"]{stroke:transparent;stroke-width:20px;outline-offset:2px}
