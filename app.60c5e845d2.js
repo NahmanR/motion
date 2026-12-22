@@ -2720,7 +2720,7 @@ window.visualViewport?.removeEventListener('resize',refreshEntryToolbarV13);
 window.visualViewport?.removeEventListener('scroll',refreshEntryToolbarV13);
 refreshEntryToolbarV13=function(){const focused=document.activeElement;entryTargetV13=focused?.matches?.('#main input[data-set-field]')?focused:null;$('#v13-entry-toolbar')?.remove();document.body.dataset.entryV13='false';document.documentElement.style.removeProperty('--v13-keyboard-gap');};
 const settingsWeightBaseV15=renderSettingsV;
-renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 17.3');};
+renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 17.4');};
 Object.assign(window.FitApp,{render,renderBuilder,renderWorkout,renderSettingsV,renderCompletedLog,manualSummaryV14,manualExerciseCardV14,activeExerciseCard,renderFocusWorkout,previousSetTextV11,setOptionsV11,bulkMemoryDialogV14,keyboardActionV13,sessionMenuDialog,workoutToolsV11,logMetaDialogV,dateCorrectionDialogV15,syncWeightInputsV15,previousPerformanceV15,refreshEntryToolbarV13});
 
 /* New configurations only. Existing plans, logs and custom rest times stay intact. */
@@ -2746,7 +2746,7 @@ configurationFromActual=function(exercise){const config=fromActualRestBaseV151(e
 const validateRestBaseV151=validateAll;
 validateAll=function(data){validateRestBaseV151(data);for(const key of ['defaultCompoundRest','defaultIsolationRest'])if(data.settings[key]!==undefined&&(!Number.isInteger(data.settings[key])||data.settings[key]<1||data.settings[key]>7200))throw Error('זמן מנוחה אינו תקין.');for(const parent of [...data.logs,...data.calendar,...data.templates])for(const ex of parent.exercises||[])if(ex.movementType!==undefined&&!['compound','isolation'].includes(ex.movementType))throw Error('סוג תנועה אינו תקין.');return true;};
 const settingsRestBaseV151=renderSettingsV;
-renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 17.3','MOTION 17.3').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
+renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 17.4','MOTION 17.4').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
 window.addEventListener('submit',event=>{const form=event.target;if(form.id!=='defaults-form'||!form.elements.defaultCompoundRest)return;if(!form.reportValidity())return;const lo=Number(form.elements.defaultRepMin.value),hi=Number(form.elements.defaultRepMax.value);if(lo>hi)return;state.settings.defaultCompoundRest=Number(form.elements.defaultCompoundRest.value);state.settings.defaultIsolationRest=Number(form.elements.defaultIsolationRest.value);},true);
 Object.assign(window.FitApp,{movementClassV151,defaultRestV151,makeExerciseConfig,configurationFromActual,validateAll,renderSettingsV,addSet});
 
@@ -2778,7 +2778,7 @@ renderHome=function(){return homeCategoryBaseV152().replace(/<button\b[^>]*data-
 const progressCategoryBaseV152=renderProgress;
 renderProgress=function(){const html=progressCategoryBaseV152();return ['overview','exercises',undefined].includes(ui.loggerProgressTab)?html.replace('<section class="panel section v14-strength-analysis"',categoryProgressPanelV152()+'<section class="panel section v14-strength-analysis"'):html;};
 const settingsCategoryBaseV152=renderSettingsV;
-renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 17.3','MOTION 17.3');};
+renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 17.4','MOTION 17.4');};
 window.addEventListener('click',event=>{const b=event.target.closest?.('[data-action]');if(!b||!['v152-category','v152-category-point','fullbody-advisor-v9'].includes(b.dataset.action))return;event.preventDefault();event.stopImmediatePropagation();if(b.dataset.action==='fullbody-advisor-v9'){transitionAdvisorDialog();return;}if(b.dataset.action==='v152-category')ui.progressCategoryV152=b.dataset.category;else ui.categoryPointV152=b.dataset.key;render();},true);
 window.addEventListener('change',event=>{const field=event.target;if(!field.closest?.('[data-category-progress]'))return;if(field.name==='categoryMetricV152')ui.categoryMetricV152=field.value;else if(field.name==='categoryPointV152')ui.categoryPointV152=field.value;else return;render();},true);
 window.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.matches?.('[data-action="v152-category-point"]')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}},true);
@@ -3022,11 +3022,27 @@ function rewardsView(){
    +card('אבני דרך',miles.map(([l,c,t])=>`<div class="mx-mile ${c>=t?'on':''}"><span>${c>=t?'✓':''} ${l}</span><small>${c>=t?'הושג':fmt(c,0)+' / '+t}</small></div>`).join(''));
 }
 
+/* ---------- Running load on the legs ----------
+ * Load = minutes x effort. Effort (1-10) is the mean of what is known: the RPE that was entered, and the pace against the
+ * person's own threshold pace on that date (effort at threshold 7.5, changing with the square of the ratio, as in pace-based stress scores).
+ * 20 points of load are shown as 1, about what one working set costs in minutes x RPE. The split between muscles is an estimate.
+ * Nothing is stored: every past run is worked out from its own record. */
+const RUN_SHARE={calves:.35,quads:.3,glutes:.2,hams:.15},RUN_POINT=20;
+const runOf=l=>l?.snapshot?.type==='run'&&l.status==='completed'&&l.run||null;
+function pace5k(date){let best=(state.settings.reference5kSeconds||1560)/5;for(const l of state.logs){const x=runOf(l);if(x&&l.date<=date&&x.km>=3&&x.km<=25&&x.seconds>0)best=Math.min(best,x.seconds*Math.pow(5/x.km,1.06)/5);}return best;}
+function runLoad(l){
+  const x=runOf(l);if(!x||!(x.km>0||x.seconds>0))return null;
+  const known=state.logs.map(runOf).filter(y=>y&&y.km>0&&y.seconds>0).map(y=>y.seconds/y.km).sort((a,b)=>a-b),usual=known[known.length>>1]||360,guess=!(x.seconds>0),min=(guess?x.km*usual:x.seconds)/60,threshold=pace5k(l.date)+8,pace=!guess&&x.km>0?x.seconds/x.km:null;
+  const byRpe=nz(x.rpe??l.sessionRPE)?(x.rpe??l.sessionRPE):null,byPace=pace?Math.min(10,Math.max(1,7.5*(threshold/pace)**2)):null,have=[byRpe,byPace].filter(nz),effort=have.length?have.reduce((a,b)=>a+b,0)/have.length:5,total=min*effort/RUN_POINT;
+  return {km:x.km||null,min,pace,threshold,byRpe,byPace,effort,guess:guess||!have.length,total,parts:Object.fromEntries(Object.entries(RUN_SHARE).map(([k,f])=>[k,total*f]))};
+}
+function runLoadBetween(from,to){const out={total:0,km:0,n:0,calves:0,quads:0,glutes:0,hams:0};for(const l of state.logs){if(l.date<from||l.date>to)continue;const x=runLoad(l);if(!x)continue;out.n++;out.total+=x.total;out.km+=x.km||0;for(const k in x.parts)out[k]+=x.parts[k];}return out;}
+
 /* ---------- Muscle Map ---------- */
 const REG={'חזה':['chest'],'גב':['lats'],'זקפי הגב':['lowback'],'כתפיים':['shoulders'],'יד קדמית':['biceps'],'יד אחורית':['triceps'],'אמות':['forearms'],'ליבה':['abs'],'בטן':['abs'],'ארבע־ראשי':['quads'],'רגליים':['quads','hams','glutes'],'ירך אחורית':['hams'],'תאומים':['calves'],'ישבן':['glutes'],'טרפז':['traps']};
 const RNAME={chest:'חזה',lats:'גב',lowback:'גב תחתון',shoulders:'כתפיים',biceps:'יד קדמית',triceps:'יד אחורית',forearms:'אמות',abs:'ליבה',quads:'ארבע־ראשי',hams:'ירך אחורית',calves:'תאומים',glutes:'ישבן',traps:'טרפז'};
 function muscleData(){
-  const out={};Object.keys(RNAME).forEach(k=>out[k]={sets7:0,sets28:0,vol:0,days:new Set(),last:null,rows:[]});const unmapped=new Set();
+  const out={};Object.keys(RNAME).forEach(k=>out[k]={sets7:0,sets28:0,vol:0,days:new Set(),last:null,rows:[],run7:0,run28:0,lastRun:null});const unmapped=new Set();
   for(const l of doneLogs()){if(kind(l)!=='strength')continue;const ago=daysAgo(l.date);if(ago<0)continue;
     for(const e of l.exercises||[]){const n=work(e).length;if(!n)continue;
       const primary=REG[e.muscle]||[];if(!primary.length)unmapped.add(e.muscle);
@@ -3034,18 +3050,19 @@ function muscleData(){
       for(const [keys,f,direct] of [[primary,1,true],[secondary,.5,false]])for(const k of keys){const m=out[k];if(!m.last||l.date>m.last)m.last=l.date;
         if(ago<7)m.sets7+=n*f;if(ago<28){m.sets28+=n*f;m.days.add(l.date);if(direct)m.vol+=workVol(e)/keys.length;m.rows.push({date:l.date,id:l.id,name:displayName(e),n,direct});}}
     }}
+  for(const l of doneLogs()){const x=runLoad(l),ago=daysAgo(l.date);if(!x||ago<0)continue;for(const k in x.parts){const m=out[k];if(!m.lastRun||l.date>m.lastRun)m.lastRun=l.date;if(ago<7)m.run7+=x.parts[k];if(ago<28){m.run28+=x.parts[k];m.rows.push({date:l.date,id:l.id,name:'ריצה'+(x.km?' · '+fmt(x.km,2)+' ק״מ':''),n:x.parts[k],run:true});}}}
   return {out,unmapped:[...unmapped]};
 }
 const MODES={load:'עומס 7 ימים',volume:'נפח 28 יום',freq:'תדירות',since:'זמן מאז'};
 const C={none:'#57503F',blue:'#3B82F6',yellow:'#E5C34A',green:'#4ADE80',orange:'#F59E0B',red:'#EF4444'};
 function regionColor(m,mode,maxVol){
-  if(!m.last)return C.none;
-  if(mode==='load'){const s=m.sets7;return s===0?C.blue:s<10?C.yellow:s<=20?C.green:s<=25?C.orange:C.red;}
+  const seen=mode==='load'||mode==='since'?[m.last,m.lastRun].filter(Boolean).sort().at(-1):m.last;if(!seen)return C.none;
+  if(mode==='load'){const s=m.sets7+m.run7;return s===0?C.blue:s<9.5?C.yellow:s<=20?C.green:s<=25?C.orange:C.red;}
   if(mode==='volume'){const r=maxVol?m.vol/maxVol:0;return r===0?C.blue:r<.33?C.yellow:r<.66?C.green:C.orange;}
   if(mode==='freq'){const f=m.days.size/4;return f===0?C.blue:f<1?C.yellow:f<=2.5?C.green:C.orange;}
-  const d=daysAgo(m.last);return d<=2?C.orange:d<=5?C.green:d<=10?C.yellow:C.blue;
+  const d=daysAgo(seen);return d<=2?C.orange:d<=5?C.green:d<=10?C.yellow:C.blue;
 }
-const LEGEND={load:[['blue','ללא סטים השבוע'],['yellow','1–9 סטים'],['green','10–20'],['orange','21–25'],['red','מעל 25']],volume:[['blue','ללא נפח'],['yellow','נמוך'],['green','בינוני'],['orange','גבוה (יחסית אליך)']],freq:[['blue','לא אומן'],['yellow','פחות מפעם בשבוע'],['green','1–2.5 בשבוע'],['orange','מעל 2.5']],since:[['orange','0–2 ימים'],['green','3–5'],['yellow','6–10'],['blue','מעל 10']]};
+const LEGEND={load:[['blue','ללא עומס השבוע'],['yellow','עד 9'],['green','10–20'],['orange','21–25'],['red','מעל 25']],volume:[['blue','ללא נפח'],['yellow','נמוך'],['green','בינוני'],['orange','גבוה (יחסית אליך)']],freq:[['blue','לא אומן'],['yellow','פחות מפעם בשבוע'],['green','1–2.5 בשבוע'],['orange','מעל 2.5']],since:[['orange','0–2 ימים'],['green','3–5'],['yellow','6–10'],['blue','מעל 10']]};
 const E=(cx,cy,rx,ry,rot=0)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" ${rot?`transform="rotate(${rot} ${cx} ${cy})"`:''}/>`;
 const P=d=>`<path d="${d}"/>`;
 const SHAPES={front:{shoulders:E(35,55,9,10,25)+E(85,55,9,10,-25),chest:P('M42 52Q52 48 59 53V71Q48 75 42 67Z')+P('M78 52Q68 48 61 53V71Q72 75 78 67Z'),biceps:E(29,77,6,13,12)+E(91,77,6,13,-12),forearms:E(23,106,5,17,12)+E(97,106,5,17,-12),abs:P('M49 76H71L69 116Q60 122 51 116Z'),quads:P('M45 126Q55 122 58 130L55 180Q48 184 45 178Q40 150 45 126Z')+P('M75 126Q65 122 62 130L65 180Q72 184 75 178Q80 150 75 126Z'),calves:E(49,214,6,22,3)+E(71,214,6,22,-3)},
@@ -3057,8 +3074,8 @@ function figure(side,data,mode,maxVol){
 function muscleView(){
   const {out,unmapped}=muscleData(),mode=ui.mxMode||'load',maxVol=Math.max(0,...Object.values(out).map(m=>m.vol)),sel=ui.mxMuscle;
   let detail=note('לחץ על קבוצה לפרטים.');
-  if(sel){const m=out[sel];detail=card(RNAME[sel],`<div class="mx-grid">${stat(fmt(m.sets7,1),'סטים · 7 ימים')}${stat(fmt(m.sets28/4,1),'ממוצע שבועי')}${stat(m.last?daysAgo(m.last):'—','ימים מאז')}</div>${m.rows.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10).map(r=>`<button class="mx-record" data-action="mx-source" data-id="${r.id}"><span><b>${esc(r.name)}</b><small>${short(r.date)} · ${r.direct?'ישיר':'עקיף (נספר כחצי)'}</small></span><strong>${r.n} <small>סטים</small></strong></button>`).join('')||empty('אין סטים ב־28 הימים האחרונים')}`);}
-  return `<div class="mx-tabs">${Object.entries(MODES).map(([k,v])=>`<button data-action="mx-mode" data-id="${k}" class="${k===mode?'on':''}">${v}</button>`).join('')}</div>`+card('',`<div class="mx-bodies">${figure('front',out,mode,maxVol)}${figure('back',out,mode,maxVol)}</div><div class="mx-legend">${[['none','אין נתון'],...LEGEND[mode]].map(([c,l])=>`<span><i style="background:${C[c]}"></i>${l}</span>`).join('')}</div>`)+detail+note('טווחי הסטים הם כלל אצבע, לא מדידה פיזיולוגית. שריר משני נספר כחצי סט.'+(unmapped.length?' לא מופו: '+unmapped.map(esc).join(', ')+'.':''));
+  if(sel){const m=out[sel];detail=card(RNAME[sel],`<div class="mx-grid">${stat(fmt(m.sets7,1),'סטים · 7 ימים')}${stat(fmt(m.sets28/4,1),'ממוצע שבועי')}${m.run28?stat(fmt(m.run7,1),'עומס ריצה · 7 ימים'):''}${(d=>stat(d?daysAgo(d):'—','ימים מאז'))([m.last,m.lastRun].filter(Boolean).sort().at(-1))}</div>${m.rows.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10).map(r=>`<button class="mx-record" data-action="mx-source" data-id="${r.id}"><span><b>${esc(r.name)}</b><small>${short(r.date)} · ${r.run?'עומס מריצה':r.direct?'ישיר':'עקיף (נספר כחצי)'}</small></span><strong>${r.run?fmt(r.n,1):r.n} <small>${r.run?'עומס':'סטים'}</small></strong></button>`).join('')||empty('אין סטים ב־28 הימים האחרונים')}`);}
+  return `<div class="mx-tabs">${Object.entries(MODES).map(([k,v])=>`<button data-action="mx-mode" data-id="${k}" class="${k===mode?'on':''}">${v}</button>`).join('')}</div>`+card('',`<div class="mx-bodies">${figure('front',out,mode,maxVol)}${figure('back',out,mode,maxVol)}</div><div class="mx-legend">${[['none','אין נתון'],...LEGEND[mode]].map(([c,l])=>`<span><i style="background:${C[c]}"></i>${l}</span>`).join('')}</div>`)+detail+note('טווחי הסטים הם כלל אצבע, לא מדידה פיזיולוגית. שריר משני נספר כחצי סט. עומס 7 הימים כולל גם ריצה, לפי מרחק, זמן, קצב ומאמץ. נפח ותדירות סופרים אימוני כוח בלבד.'+(unmapped.length?' לא מופו: '+unmapped.map(esc).join(', ')+'.':''));
 }
 
 /* ---------- DNA ---------- */
@@ -3202,7 +3219,7 @@ window.addEventListener('click',event=>{
 window.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.mx-zone')){e.preventDefault();ui.mxMuscle=e.target.dataset.id;paint();}});
 window.addEventListener('change',e=>{if(e.target.id==='mx-sig'){ui.mxSig=e.target.value;paint();}else if(e.target.id==='mx-period'){ui.mxPeriod=e.target.value;paint();}});
 window.addEventListener('input',e=>{if(e.target.id!=='mx-search')return;e.stopImmediatePropagation();ui.mxQuery=e.target.value;paint();const i=$('#mx-search');i.focus();i.setSelectionRange(i.value.length,i.value.length);},true);
-window.MX={exerciseIndex,wrappedData,wallet,muscleData,dnaAxes,deloadSignals,progression,runs};
+window.MX={runLoad,runLoadBetween,exerciseIndex,wrappedData,wallet,muscleData,dnaAxes,deloadSignals,progression,runs};
 })();
 
 (()=>{
@@ -3382,9 +3399,12 @@ function weekSets(date=dateISO()){const [from,to]=weekWindow(date),out=Object.fr
 const HALF={front:[[0,'M101 66L109 58Q113 68 129 73L102 77Z'],['shoulders','M132 75Q150 76 154 96Q155 110 149 118Q139 110 135 96Q133 84 132 75Z'],['chest','M101.5 81L129 77.5Q133 90 136 101Q128 118 112 118Q104 117 101.5 112Z'],['biceps','M148 121Q155 117 158 127Q162 146 157 160Q149 160 146 148Q143 132 148 121Z'],[0,'M148 163Q160 161 163 173Q168 194 166 214L157 216Q148 190 148 163Z'],[0,'M157 219L167 217Q172 232 167 244Q160 248 157 238Z'],['abs','M101.5 121H117Q119 130 118 138H101.5Z'],['abs','M101.5 141H118V157H101.5Z'],['abs','M101.5 160H117Q116 186 101.5 201Z'],[0,'M121 121Q132 117 134.5 109Q136 140 131 160Q132 172 136 184L121 196Q120 160 121 121Z'],['quads','M137 190Q147 215 144 250Q142 278 133 288Q124 270 123 240Q124 210 137 190Z'],['quads','M102.5 207Q116 205 127 196Q119 222 120 250Q121 276 126 290Q113 290 109 272Q102.5 240 102.5 207Z'],[0,'M111 293Q121 298 133 292Q135 304 130 312H115Q110 304 111 293Z'],['calves','M114 315H131Q138 336 133 362L127 392H117Q112 350 114 315Z'],[0,'M116 395H128Q136 408 134 413H113Q112 404 116 395Z']],
 back:[['back','M101.5 60L109 57Q114 68 130 74Q118 86 110 110L101.5 140Z'],['shoulders','M133 75Q150 76 154 96Q155 110 149 116Q139 108 136 96Q134 84 133 75Z'],['triceps','M147 119Q155 113 158 126Q162 146 157 161Q149 160 146 148Q143 132 147 119Z'],[0,'M148 164Q160 161 163 173Q168 194 166 214L157 216Q148 190 148 164Z'],[0,'M157 219L167 217Q172 232 167 244Q160 248 157 238Z'],['back','M133 99Q139 112 134.5 136Q129 158 118 168Q110 158 104 146Q112 116 120 92Q128 88 133 99Z'],['back','M102 151Q108 164 117 172L119 190Q108 189 102 197Z'],['hams','M102 201Q112 191 132 190Q143 206 139 222Q124 234 102 226Z'],['hams','M102.5 231Q124 238 139 227Q144 256 134 287Q124 292 113 288Q103 262 102.5 231Z'],['calves','M111 293Q124 298 134 291Q142 318 134 346Q124 352 115 346Q108 318 111 293Z'],[0,'M116 351H133L128 392H117Z'],[0,'M116 395H128Q136 408 134 413H113Q112 404 116 395Z']]};
 let bodySeq=0;
-function bodySVG(side,sets,cls=''){
+/* This week's running load by group: gluteals belong to the back-of-thigh group here, as in the set goals. */
+function weekRun(date=dateISO()){const [from,to]=weekWindow(date),x=MX.runLoadBetween(from,to);return {total:x.total,km:x.km,n:x.n,quads:x.quads,hams:x.hams+x.glutes,calves:x.calves};}
+function bodySVG(side,sets,cls='',run=weekRun()){
   const id='b'+(++bodySeq),pct=k=>k?Math.min(1,(sets[k]||0)/Math.max(1,goal(k))):0,keys=[...new Set(HALF[side].map(x=>x[0]))];
-  const grad=k=>{const p=pct(k);return `<linearGradient id="${id}${k||'s'}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${p?'#A27B43':'#2D2A25'}"/><stop offset="${p}" stop-color="${p?'#E3C387':'#2D2A25'}"/><stop offset="${p}" stop-color="#3A362F"/><stop offset="1" stop-color="#4C463D"/></linearGradient>`;};
+  const extra=(k,p)=>k?Math.min(1-p,(run[k]||0)/Math.max(1,goal(k))):0;
+  const grad=k=>{const p=pct(k),q=p+extra(k,p);return `<linearGradient id="${id}${k||'s'}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${p?'#A27B43':'#2D2A25'}"/><stop offset="${p}" stop-color="${p?'#E3C387':'#2D2A25'}"/>${q>p?`<stop offset="${p}" stop-color="#9C4A30"/><stop offset="${q}" stop-color="#DE7E55"/>`:''}<stop offset="${q}" stop-color="#3A362F"/><stop offset="1" stop-color="#4C463D"/></linearGradient>`;};
   const half=HALF[side].map(([k,d])=>`<path fill="url(#${id}${k||'s'})" d="${d}"/>`).join('');
   return `<svg class="body17 ${cls}" viewBox="26 6 148 412" aria-hidden="true"><defs>${keys.map(grad).join('')}</defs><path fill="url(#${id}s)" d="M100 8Q117 8 118 27Q118 42 109 52Q100 58 91 52Q82 42 82 27Q83 8 100 8Z"/><g>${half}</g><g transform="translate(200 0) scale(-1 1)">${half}</g></svg>`;
 }
@@ -3546,12 +3566,12 @@ function hero(){
   return shell(e.type,'plan',[isToday?'מתוכנן להיום':'הבא בתור',longDay(e.date)],esc(shortName(e.name)),sub,`${isToday?`<button type="button" class="cream" data-action="${e.type==='strength'?'start-entry':'smart-start-entry'}" data-id="${e.id}">${e.type==='strength'?'התחלה':'פתיחת ה'+(e.type==='run'?'ריצה':'פעילות')}</button>`:`<button type="button" class="cream" data-action="open-builder" data-id="${e.id}">פתיחת האימון</button>`}<button type="button" class="link" data-action="entry-menu" data-id="${e.id}">עריכה</button>`);
 }
 function bodyCard(){
-  const s=weekSets(),legs=s.quads+s.hams+s.calves,legGoal=goal('quads')+goal('hams')+goal('calves'),sum=Object.values(s).reduce((a,b)=>a+b,0),all=Object.keys(GROUPS).reduce((n,k)=>n+goal(k),0),cell=(l,a,b)=>`<div>${NUMS(`${a}<small>/${b}</small>`,'big')}<span>${l}</span></div>`,side=ui.m17Side==='back'?'back':'front';
-  return card(headline('הגוף השבוע','肉体')+`<div class="bodyrow17"><div class="col17">${cell('חזה',s.chest,goal('chest'))}${cell('גב',s.back,goal('back'))}${cell('כתפיים',s.shoulders,goal('shoulders'))}</div><button type="button" class="fig17" data-action="m17-flip" aria-label="הגוף מתמלא לפי הסטים השבוע. החלפת מבט">${bodySVG(side,s)}</button><div class="col17">${cell('יד קדמית',s.biceps,goal('biceps'))}${cell('יד אחורית',s.triceps,goal('triceps'))}${cell('רגליים',legs,legGoal)}</div></div><div class="split17"><span>${sum} מתוך ${all} סטים</span><button type="button" class="link" data-action="mx-open" data-id="muscle">מפת שרירים</button></div>`,'body-card17');
+  const s=weekSets(),rn=weekRun(),legs=s.quads+s.hams+s.calves,legGoal=goal('quads')+goal('hams')+goal('calves'),sum=Object.values(s).reduce((a,b)=>a+b,0),all=Object.keys(GROUPS).reduce((n,k)=>n+goal(k),0),cell=(l,a,b,x='')=>`<div>${NUMS(`${a}<small>/${b}</small>`,'big')}<span>${l}</span>${x}</div>`,side=ui.m17Side==='back'?'back':'front';
+  return card(headline('הגוף השבוע','肉体')+`<div class="bodyrow17"><div class="col17">${cell('חזה',s.chest,goal('chest'))}${cell('גב',s.back,goal('back'))}${cell('כתפיים',s.shoulders,goal('shoulders'))}</div><button type="button" class="fig17" data-action="m17-flip" aria-label="הגוף מתמלא לפי הסטים השבוע. החלפת מבט">${bodySVG(side,s)}</button><div class="col17">${cell('יד קדמית',s.biceps,goal('biceps'))}${cell('יד אחורית',s.triceps,goal('triceps'))}${cell('רגליים',legs,legGoal,rn.n?`<em class="run17">ריצה ${NUMS('+'+fmt(rn.total,1))}</em>`:'')}</div></div>${rn.n?`<button type="button" class="key17" data-action="fx-runload"><span><i></i>סטים</span><span><i class="r"></i>עומס ריצה · ${fmt(rn.km,2)} ק״מ</span><u>איך זה מחושב</u></button>`:''}<div class="split17"><span>${sum} מתוך ${all} סטים</span><button type="button" class="link" data-action="mx-open" data-id="muscle">מפת שרירים</button></div>`,'body-card17');
 }
 function weekCard(){
   const w=weeklyActual(),bar=(l,ic,a,g)=>`<div class="goal17"><span>${sportIcon(ic)} ${l}</span>${NUMS(`${a}<small> / ${g}</small>`,'big')}<i><b style="width:${Math.min(100,a/Math.max(1,g)*100)}%"></b></i></div>`;
-  return card(headline('התקדמות שבועית','週間記録')+`<div class="three17"><div>${NUMS(w.count,'big')}<span>אימונים</span></div><div>${NUMS(fmt(w.volume,0),'big')}<span>נפח · ק״ג × חזרות</span></div><div>${NUMS(fmt(w.km,1),'big')}<span>ק״מ בריצה</span></div></div><div class="two17">${bar('כוח','strength',w.strength,goalOf('strength'))}${bar('ריצה','run',w.run,goalOf('run'))}</div>`);
+  return card(headline('התקדמות שבועית','週間記録')+`<div class="three17"><div>${NUMS(w.count,'big')}<span>אימונים</span></div><div>${NUMS(fmt(w.volume,0),'big')}<span>נפח · ק״ג × חזרות</span></div><div>${NUMS(fmt(w.km,2),'big')}<span>ק״מ בריצה</span></div></div><div class="two17">${bar('כוח','strength',w.strength,goalOf('strength'))}${bar('ריצה','run',w.run,goalOf('run'))}</div>`);
 }
 function stripCard(){const [from,to]=weekWindow();return card(`<div class="h17"><div><h2>השבוע שלך</h2><small>${dm(from)}–${dm(to)}</small></div>${btn('week','תכנון השבוע','','link')}</div><div class="strip17">${DN.map((n,i)=>{const d=addDays(from,i),st=dayState(d);return `<button type="button" class="${d===dateISO()?'now':''}" data-action="logger-day" data-date="${d}" aria-label="${longDay(d)} ${dm(d)}${st?' · '+{done:'הושלם',plan:'מתוכנן',missed:'הוחמץ',rest:'מנוחה'}[st]:''}"><span>${n}</span><b>${+d.slice(8)}</b><i class="mx-${st}"></i></button>`;}).join('')}</div>`);}
 function records(limit=3){return MX.exerciseIndex().filter(r=>!['assistance','bodyweight'].includes(r.mode)).map(r=>({r,p:MX.progression(r,s=>s.top?s.top.weight+s.top.reps/1000:null)})).filter(x=>x.p.best?.s.top).sort((a,b)=>b.p.best.s.date.localeCompare(a.p.best.s.date)).slice(0,limit);}
@@ -3662,7 +3682,7 @@ function renderProfile(){
   const w=MX.wallet(),L=finished();
   return `<header class="date17"><h1>${esc(state.settings.name||'פרופיל')}</h1>${kanji('武')}</header>${card(`<div class="three17"><div>${NUMS(w.level,'big')}<span>רמה</span></div><div>${NUMS(L.length,'big')}<span>אימונים</span></div><div>${NUMS(fmt(w.xp,0),'big')}<span>XP</span></div></div>`)}${card(cloudPanelV12()+'<button type="button" class="link" data-action="safety-backup-center">כל אפשרויות הגיבוי</button>','vault17')}
 ${card(headline('המאמן','師')+`<p class="mut17">מתי להציע להעלות משקל?</p><div class="seg17" role="group" aria-label="כלל העלאה">${btn('raise','10 בכל הסטים',`data-v="all" aria-pressed="${raiseRule()==='all'}"`,raiseRule()==='all'?'on':'')}${btn('raise','10 בסט הראשון',`data-v="first" aria-pressed="${raiseRule()==='first'}"`,raiseRule()==='first'?'on':'')}</div><button type="button" class="line17" data-action="m17-goals"><span><b>יעד סטים שבועי</b><small>${Object.keys(GROUPS).reduce((n,k)=>n+goal(k),0)} סטים · ${goalOf('strength')} כוח · ${goalOf('run')} ריצה</small></span>${icon('chevron')}</button>`)}${bodyWeightCard()}
-${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 17.3</p>'}`;
+${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 17.4</p>'}`;
 }
 installHelpDialog=function(){modal('התקנה באייפון',`<ol class="install-steps section"><li><b>פתח את MOTION ב־Safari</b><span>לא מתוך אפליקציית Claude.</span></li><li><b>שתף ← הוספה למסך הבית</b><span>השאר את ״פתח כיישום אינטרנט״ מופעל ושנה את השם ל־MOTION.</span></li><li><b>פתח מהאייקון והתחבר ל־Claude</b><span>פעם אחת בלבד. הנתונים ייטענו מהגיבוי האונליין.</span></li></ol><div class="hint section">לפתיחה צריך אינטרנט. אם החיבור נופל באמצע אימון, ההזנה נשמרת במכשיר ומגובה כשהוא חוזר.</div>`);};
 
@@ -3722,7 +3742,7 @@ window.addEventListener('click',ev=>{
   else if(a==='ask')askDialog();
 },true);
 window.addEventListener('change',ev=>{if(ev.target.id==='m17-lift'){ui.m17Lift=ev.target.value;render();}});
-Object.assign(window.MX,{card,headline,btn,kanji,NUMS,dm,nameOf,shortName,setsIn,longDay,setText,wText,stripCard,fmtPlain,heroDraft,ordinalOf,stayOn,autoCommit,commitSet,timedOf,planFor,planSet,shown,weekSets,bestOrder,facts,bodyLog});
+Object.assign(window.MX,{weekSets,weekRun,card,headline,btn,kanji,NUMS,dm,nameOf,shortName,setsIn,longDay,setText,wText,stripCard,fmtPlain,heroDraft,ordinalOf,stayOn,autoCommit,commitSet,timedOf,planFor,planSet,shown,weekSets,bestOrder,facts,bodyLog});
 })();
 
 /* MOTION 17.3: where each shortcut leads, planning changes, and corrections after a workout. */
@@ -3752,7 +3772,7 @@ function sportCard(){
   return card(headline('פעילויות נוספות','運動')+`<div class="three17"><div>${NUMS(R.length,'big')}<span>ב־8 שבועות</span></div><div>${NUMS(fmt(R.reduce((n,l)=>n+mins(l),0),0),'big')}<span>דקות</span></div><div>${NUMS(rpe.length?fmt(rpe.reduce((a,b)=>a+b,0)/rpe.length,1):'—','big')}<span>מאמץ ממוצע</span></div></div>${[...by].map(([k,x])=>`<p class="split17 mut17"><span>${esc(k)}</span><span>${x.n} פעמים · ${x.m} דק׳</span></p>`).join('')}${L.slice(0,5).map(l=>`<button type="button" class="line17" data-action="view-log" data-id="${l.id}"><span><b>${esc(shortName(l.snapshot.name))}</b><small>${longDay(l.date)} ${dm(l.date)}</small></span>${NUMS(mins(l)?mins(l)+' דק׳':'—')}</button>`).join('')}`,'','id="fx-sport"');
 }
 const progressNow=renderProgress;
-renderProgress=function(){const html=progressNow(),at=html.indexOf('<div class="tiles17 t4">');const s=sportCard();return at<0?html+s:html.slice(0,at)+s+html.slice(at);};
+renderProgress=function(){const html=progressNow(),at=html.indexOf('<div class="tiles17 t4">');const s=legsCard()+sportCard();return at<0?html+s:html.slice(0,at)+s+html.slice(at);};
 function goAnalysis(log){
   const type=log?.snapshot.type,sport=['padel','other'].includes(type);hideFinish();closeModal();ui.viewLogId=null;ui.manualEditId=null;
   if(sport)ui.m17Deep=false;else{ui.m17Deep=true;ui.loggerProgressTab=type==='run'?'runs-v13':'exercises';}
@@ -3761,6 +3781,20 @@ function goAnalysis(log){
 const LEADS={run:'לניתוח הריצה והקצב',strength:'לניתוח לפי שרירים',padel:'לניתוח הפעילויות',other:'לניתוח הפעילויות'};
 const summaryNow=manualSummaryV14;manualSummaryV14=function(log){return summaryNow(log).replace(/<button[^>]*data-action="v14-go-progress"[^>]*>[\s\S]*?<\/button>/,link('analysis',LEADS[log.snapshot.type],`data-id="${log.id}"`,'secondary')).replace('</div></section>',link('del','מחיקת האימון',`data-id="${log.id}"`,'text-btn danger-txt')+'</div></section>');};
 const sportEditNow=manualSportEditorV152;manualSportEditorV152=function(log){const html=sportEditNow(log);return log.status==='completed'?html+`<div class="stack section">${link('analysis',LEADS.other,`data-id="${log.id}"`,'secondary')}${link('del','מחיקת הפעילות',`data-id="${log.id}"`,'text-btn danger-txt')}</div>`:html;};
+
+/* ---------- running load: this run, the last weeks, and how it is worked out ---------- */
+const RUN_PARTS=[['calves','תאומים'],['quads','ארבע־ראשי'],['glutes','ישבן'],['hams','ירך אחורית']];
+function runCard(l){const x=MX.runLoad(l);if(!x)return '';const top=Math.max(...Object.values(x.parts));return card(`<div class="h17"><h2>העומס על הרגליים</h2>${NUMS(fmt(x.total,1),'big')}</div>${RUN_PARTS.map(([k,n])=>`<div class="load-fx"><span>${n}</span><i><b style="width:${x.parts[k]/top*100}%"></b></i>${NUMS(fmt(x.parts[k],1))}</div>`).join('')}<p class="mut17">${fmt(x.min,0)} דק׳${x.guess?' (הערכה)':''} × מאמץ ${fmt(x.effort,1)}${x.byPace&&x.byRpe?` · RPE ${fmt(x.byRpe,1)}, לפי הקצב ${fmt(x.byPace,1)}`:''}</p>${link('runload','איך זה מחושב','','link')}`);}
+const loadSummaryNow=manualSummaryV14;manualSummaryV14=function(l){return loadSummaryNow(l)+(l.snapshot.type==='run'?runCard(l):'');};
+function legsCard(){
+  const weeks=[];for(let i=7;i>=0;i--){const d=addDays(dateISO(),-7*i),s=MX.weekSets(d),x=MX.weekRun(d);weeks.push({d:weekWindow(d)[0],s:s.quads+s.hams+s.calves,r:x.total});}
+  if(!weeks.some(w=>w.r))return '';const top=Math.max(...weeks.map(w=>w.s+w.r),1);
+  return card(headline('הרגליים, 8 שבועות','脚')+`<div class="bars-fx" role="img" aria-label="${weeks.map(w=>`שבוע ${dm(w.d)}: ${w.s} סטים, עומס ריצה ${fmt(w.r,1)}`).join('. ')}">${weeks.map(w=>`<div><em>${fmt(w.s+w.r,0)}</em><i style="height:${w.r/top*110}px" class="r"></i><i style="height:${w.s/top*110}px"></i><span>${dm(w.d)}</span></div>`).join('')}</div><button type="button" class="key17" data-action="fx-runload"><span><i></i>סטים</span><span><i class="r"></i>עומס ריצה</span><u>כל הריצות והחישוב</u></button>`,'','id="fx-legs"');
+}
+function runLoadDialog(){
+  const L=state.logs.map(l=>({l,x:MX.runLoad(l)})).filter(y=>y.x).sort((a,b)=>b.l.date.localeCompare(a.l.date));
+  modal('עומס הריצה',`<p>עומס = דקות × מאמץ, חלקי 20. נקודה אחת דומה בערך לעומס של סט עבודה.</p><p class="small muted section">המאמץ הוא ממוצע של ה־RPE שהזנת ושל הקצב שלך מול קצב הסף האישי באותו תאריך. הסף מחושב מה־5 ק״מ המהירים שלך עד אז. בלי זמן, הוא מוערך לפי המרחק והקצב הרגיל שלך.</p><p class="small muted section">חלוקה: תאומים 35%, ארבע־ראשי 30%, ישבן 20%, ירך אחורית 15%. זו הערכה, לא מדידה. עומס ריצה לא נספר ביעד הסטים, כי ריצה לא מחליפה אימון כוח לבניית שריר.</p><h3 class="section">כל הריצות</h3>${L.map(({l,x})=>`<button type="button" class="line17" data-action="view-log" data-id="${l.id}"><span><b>${longDay(l.date)} ${dm(l.date)}</b><small>${[x.km?fmt(x.km,2)+' ק״מ':'',x.pace?NUMS(pace(x.pace,1))+' לק״מ':'',x.byRpe?'RPE '+fmt(x.byRpe,1):''].filter(Boolean).join(' · ')}</small></span>${NUMS(fmt(x.total,1),'big')}</button>`).join('')||'<p class="mut17">אין עדיין ריצות.</p>'}`);
+}
 
 /* ---------- journal: week, month, history ---------- */
 const recordable=e=>e.date<=dateISO()&&!entryLog(e);
@@ -3841,7 +3875,7 @@ function removeLog(id){
     if(tryNow(()=>{state.logs=logs.filter(x=>x!==l);if(active===id)state.activeLogId=null;for(const k of ['rest','interval'])if(state.timers[k]?.logId===id)state.timers[k]=null;},()=>{state.logs=logs;state.activeLogId=active;})){ui.viewLogId=null;ui.manualEditId=null;closeModal();if(ui.tab==='workout')goJournal();else render();pushUndo('האימון נמחק',()=>{if(!logByIdV(id))state.logs.splice(Math.min(at,state.logs.length),0,l);safeSave();render();});}
   },'מחיקה');
 }
-const doneNow=renderCompletedLog;renderCompletedLog=function(l){return doneNow(l)+`<div class="stack section">${link('analysis',LEADS[l.snapshot.type],`data-id="${l.id}"`,'secondary')}${link('del','מחיקת האימון',`data-id="${l.id}"`,'text-btn danger-txt')}</div>`;};
+const doneNow=renderCompletedLog;renderCompletedLog=function(l){return doneNow(l)+(l.snapshot.type==='run'?runCard(l):'')+`<div class="stack section">${link('analysis',LEADS[l.snapshot.type],`data-id="${l.id}"`,'secondary')}${link('del','מחיקת האימון',`data-id="${l.id}"`,'text-btn danger-txt')}</div>`;};
 
 /* ---------- set details dialog: exact weight, and completion when all is there ---------- */
 const optionsNow=setOptionsV11;
@@ -3889,6 +3923,7 @@ window.addEventListener('click',ev=>{
   else if(a==='cancel')cancelEntry(id);
   else if(a==='restore')restoreEntry(id);
   else if(a==='purge')ask('למחוק לצמיתות את האימון שבוטל?',()=>{const off=cancelled();if(tryNow(()=>{state.mxCancelled=off.filter(x=>x.entry.id!==id);},()=>{state.mxCancelled=off;})){closeModal();render();}},'מחיקה');
+  else if(a==='runload')runLoadDialog();
   else if(a==='past')pastDialog();
   else if(a==='from')fromDialog(id);
   else if(a==='lastset')lastSetDialog(logByIdV(id));
