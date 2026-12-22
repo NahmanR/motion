@@ -2720,7 +2720,7 @@ window.visualViewport?.removeEventListener('resize',refreshEntryToolbarV13);
 window.visualViewport?.removeEventListener('scroll',refreshEntryToolbarV13);
 refreshEntryToolbarV13=function(){const focused=document.activeElement;entryTargetV13=focused?.matches?.('#main input[data-set-field]')?focused:null;$('#v13-entry-toolbar')?.remove();document.body.dataset.entryV13='false';document.documentElement.style.removeProperty('--v13-keyboard-gap');};
 const settingsWeightBaseV15=renderSettingsV;
-renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 17.4');};
+renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 17.5');};
 Object.assign(window.FitApp,{render,renderBuilder,renderWorkout,renderSettingsV,renderCompletedLog,manualSummaryV14,manualExerciseCardV14,activeExerciseCard,renderFocusWorkout,previousSetTextV11,setOptionsV11,bulkMemoryDialogV14,keyboardActionV13,sessionMenuDialog,workoutToolsV11,logMetaDialogV,dateCorrectionDialogV15,syncWeightInputsV15,previousPerformanceV15,refreshEntryToolbarV13});
 
 /* New configurations only. Existing plans, logs and custom rest times stay intact. */
@@ -2746,7 +2746,7 @@ configurationFromActual=function(exercise){const config=fromActualRestBaseV151(e
 const validateRestBaseV151=validateAll;
 validateAll=function(data){validateRestBaseV151(data);for(const key of ['defaultCompoundRest','defaultIsolationRest'])if(data.settings[key]!==undefined&&(!Number.isInteger(data.settings[key])||data.settings[key]<1||data.settings[key]>7200))throw Error('זמן מנוחה אינו תקין.');for(const parent of [...data.logs,...data.calendar,...data.templates])for(const ex of parent.exercises||[])if(ex.movementType!==undefined&&!['compound','isolation'].includes(ex.movementType))throw Error('סוג תנועה אינו תקין.');return true;};
 const settingsRestBaseV151=renderSettingsV;
-renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 17.4','MOTION 17.4').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
+renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 17.5','MOTION 17.5').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
 window.addEventListener('submit',event=>{const form=event.target;if(form.id!=='defaults-form'||!form.elements.defaultCompoundRest)return;if(!form.reportValidity())return;const lo=Number(form.elements.defaultRepMin.value),hi=Number(form.elements.defaultRepMax.value);if(lo>hi)return;state.settings.defaultCompoundRest=Number(form.elements.defaultCompoundRest.value);state.settings.defaultIsolationRest=Number(form.elements.defaultIsolationRest.value);},true);
 Object.assign(window.FitApp,{movementClassV151,defaultRestV151,makeExerciseConfig,configurationFromActual,validateAll,renderSettingsV,addSet});
 
@@ -2778,7 +2778,7 @@ renderHome=function(){return homeCategoryBaseV152().replace(/<button\b[^>]*data-
 const progressCategoryBaseV152=renderProgress;
 renderProgress=function(){const html=progressCategoryBaseV152();return ['overview','exercises',undefined].includes(ui.loggerProgressTab)?html.replace('<section class="panel section v14-strength-analysis"',categoryProgressPanelV152()+'<section class="panel section v14-strength-analysis"'):html;};
 const settingsCategoryBaseV152=renderSettingsV;
-renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 17.4','MOTION 17.4');};
+renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 17.5','MOTION 17.5');};
 window.addEventListener('click',event=>{const b=event.target.closest?.('[data-action]');if(!b||!['v152-category','v152-category-point','fullbody-advisor-v9'].includes(b.dataset.action))return;event.preventDefault();event.stopImmediatePropagation();if(b.dataset.action==='fullbody-advisor-v9'){transitionAdvisorDialog();return;}if(b.dataset.action==='v152-category')ui.progressCategoryV152=b.dataset.category;else ui.categoryPointV152=b.dataset.key;render();},true);
 window.addEventListener('change',event=>{const field=event.target;if(!field.closest?.('[data-category-progress]'))return;if(field.name==='categoryMetricV152')ui.categoryMetricV152=field.value;else if(field.name==='categoryPointV152')ui.categoryPointV152=field.value;else return;render();},true);
 window.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.matches?.('[data-action="v152-category-point"]')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}},true);
@@ -3012,13 +3012,25 @@ function saveWrapped(p){const d=wrappedData(p),c=document.createElement('canvas'
   x.fillStyle='#9E2F24';x.fillRect(500,1190,80,80);x.fillStyle='#F2F0E9';x.font='700 48px serif';x.fillText('M',540,1248);c.toBlob(b=>b&&download(b,`motion-wrapped-${p}.png`),'image/png');}
 
 /* ---------- Rewards ---------- */
-function xpOf(l){const sets=(l.exercises||[]).reduce((n,e)=>n+work(e).length,0);return Math.round(100+sets*5+(l.run?.km||0)*10);}
-function wallet(){const logs=doneLogs(),xp=logs.reduce((n,l)=>n+xpOf(l),0),w=state.mxRewards||{items:[],redeemed:[]},spent=w.redeemed.reduce((n,r)=>n+r.cost,0);return {logs,xp,spent,balance:xp-spent,level:Math.floor(Math.sqrt(xp/500))+1,w};}
+/* 100 for a finished session, 5 a working set, 10 a kilometre, 25 a new record; 150 for a week with 3 strength sessions and a run.
+ * All of it is worked out from the workouts themselves, so old ones count and nothing can be earned without training. */
+const XP_WEEK=150;
+function prByLog(){const m=new Map();for(const e of prEvents())m.set(e.logId,(m.get(e.logId)||0)+1);return m;}
+function xpParts(l,prs=prByLog()){const sets=(l.exercises||[]).reduce((n,e)=>n+work(e).length,0)*5,km=Math.round((l.run?.km||0)*10),records=(prs.get(l.id)||0)*25;return {base:100,sets,km,records,total:100+sets+km+records};}
+const xpOf=l=>xpParts(l).total;
+function wallet(without=null){
+  const logs=doneLogs().filter(l=>l.id!==without),prs=prByLog(),weeks=new Map(),by=new Map();let xp=0;
+  for(const l of logs){const p=xpParts(l,prs);by.set(l.id,p);xp+=p.total;const k=sundayWeekStart(l.date),w=weeks.get(k)||{strength:0,run:0,xp:0,n:0};w.n++;w.xp+=p.total;if(kind(l) in w)w[kind(l)]++;weeks.set(k,w);}
+  for(const w of weeks.values())if(w.strength>=3&&w.run>=1){w.full=true;w.xp+=XP_WEEK;xp+=XP_WEEK;}
+  const w=state.mxRewards||{items:[],redeemed:[]},spent=w.redeemed.reduce((n,r)=>n+r.cost,0),level=Math.floor(Math.sqrt(xp/500))+1,now=sundayWeekStart(dateISO());
+  let streak=0;for(let d=weeks.has(now)?now:addDays(now,-7);weeks.has(d);d=addDays(d,-7))streak++;
+  return {logs,xp,spent,balance:Math.max(0,xp-spent),level,floor:(level-1)**2*500,next:level**2*500,w,by,weeks,week:weeks.get(now)||{strength:0,run:0,xp:0,n:0},streak};
+}
 function rewardsView(){
   const v=wallet(),next=v.level*v.level*500,prev=(v.level-1)*(v.level-1)*500,sets=v.logs.reduce((n,l)=>n+(l.exercises||[]).reduce((m,e)=>m+work(e).length,0),0),km=v.logs.reduce((n,l)=>n+(l.run?.km||0),0);
   const miles=[...[10,25,50,100,200].map(t=>[`${t} אימונים`,v.logs.length,t]),...[250,500,1000,2500].map(t=>[`${t} סטי עבודה`,sets,t]),...[25,50,100,250,500].map(t=>[`${t} ק״מ ריצה`,km,t])];
-  return card('',`<div class="mx-grid">${stat(v.level,'רמה')}${stat(fmt(v.xp,0),'XP')}${stat(fmt(v.balance,0),'יתרה')}</div><div class="mx-bar"><i style="width:${clamp01((v.xp-prev)/(next-prev)*100)}%"></i></div>${note(`עוד ${fmt(next-v.xp,0)} XP לרמה ${v.level+1}. כלל: 100 לאימון שהושלם, 5 לסט עבודה, 10 לק״מ ריצה.`)}`,'mx-hero')
-   +card('התגמולים שלי',(v.w.items.map(i=>`<div class="mx-record"><span><b>${esc(i.name)}</b><small>${fmt(i.cost,0)} נקודות</small></span><span class="mx-row"><button class="mx-btn" data-action="mx-redeem" data-id="${i.id}" ${v.balance<i.cost?'disabled':''}>מימוש</button><button class="mx-btn ghost" data-action="mx-reward-del" data-id="${i.id}" aria-label="מחיקה">×</button></span></div>`).join('')||empty('עדיין לא הוגדרו תגמולים'))+`<div class="mx-row"><input class="mx-input" id="mx-rname" maxlength="80" placeholder="שם התגמול"><input class="mx-input narrow" id="mx-rcost" type="number" inputmode="numeric" min="1" placeholder="נקודות"></div><button class="mx-btn" data-action="mx-reward-add">הוספה</button>`+(v.w.redeemed.length?`<h3>מומשו</h3>${v.w.redeemed.slice().reverse().map(r=>`<small class="mx-line">${esc(r.name)} · ${fmt(r.cost,0)} · ${new Date(r.at).toLocaleDateString('he-IL')}</small>`).join('')}`:''))
+  return card('',`<div class="mx-grid">${stat(v.level,'רמה')}${stat(fmt(v.xp,0),'XP')}${stat(fmt(v.balance,0),'יתרה')}</div><div class="mx-bar"><i style="width:${clamp01((v.xp-prev)/(next-prev)*100)}%"></i></div>${note(`עוד ${fmt(next-v.xp,0)} XP לרמה ${v.level+1}. כלל: 100 לאימון שהושלם, 5 לסט עבודה, 10 לק״מ ריצה, 25 לשיא חדש ו־150 לשבוע עם 3 אימוני כוח וריצה.`)}`,'mx-hero')
+   +card('התגמולים שלי',(v.w.items.map(i=>`<div class="mx-record"><span><b>${esc(i.name)}</b><small>${fmt(i.cost,0)} נקודות</small></span><span class="mx-row"><button class="mx-btn" data-action="fx-redeem" data-id="${i.id}" ${v.balance<i.cost?'disabled':''}>מימוש</button><button class="mx-btn ghost" data-action="mx-reward-del" data-id="${i.id}" aria-label="מחיקה">×</button></span></div>`).join('')||empty('עדיין לא הוגדרו תגמולים'))+`<div class="mx-row"><input class="mx-input" id="mx-rname" maxlength="80" placeholder="שם התגמול"><input class="mx-input narrow" id="mx-rcost" type="number" inputmode="numeric" min="1" placeholder="נקודות"></div><button class="mx-btn" data-action="mx-reward-add">הוספה</button>`+(v.w.redeemed.length?`<h3>מומשו</h3>${v.w.redeemed.slice().reverse().map(r=>`<small class="mx-line">${esc(r.name)} · ${fmt(r.cost,0)} · ${new Date(r.at).toLocaleDateString('he-IL')}</small>`).join('')}`:''))
    +card('אבני דרך',miles.map(([l,c,t])=>`<div class="mx-mile ${c>=t?'on':''}"><span>${c>=t?'✓':''} ${l}</span><small>${c>=t?'הושג':fmt(c,0)+' / '+t}</small></div>`).join(''));
 }
 
@@ -3219,7 +3231,7 @@ window.addEventListener('click',event=>{
 window.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.mx-zone')){e.preventDefault();ui.mxMuscle=e.target.dataset.id;paint();}});
 window.addEventListener('change',e=>{if(e.target.id==='mx-sig'){ui.mxSig=e.target.value;paint();}else if(e.target.id==='mx-period'){ui.mxPeriod=e.target.value;paint();}});
 window.addEventListener('input',e=>{if(e.target.id!=='mx-search')return;e.stopImmediatePropagation();ui.mxQuery=e.target.value;paint();const i=$('#mx-search');i.focus();i.setSelectionRange(i.value.length,i.value.length);},true);
-window.MX={runLoad,runLoadBetween,exerciseIndex,wrappedData,wallet,muscleData,dnaAxes,deloadSignals,progression,runs};
+window.MX={xpParts,runLoad,runLoadBetween,exerciseIndex,wrappedData,wallet,muscleData,dnaAxes,deloadSignals,progression,runs};
 })();
 
 (()=>{
@@ -3579,7 +3591,7 @@ const recordLine=x=>`<button type="button" class="line17" data-action="mx-source
 renderHome=function(){
   if(ui.tab==='profile')return renderProfile();
   const rec=records(1)[0],drafts=state.logs.filter(l=>l.status==='inprogress'&&isManualLogV14(l));
-  return `<header class="date17"><h1>${longDay(dateISO())}</h1><p>${new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'long'}).format(new Date())} · שבוע ${programWeekForDate(dateISO())}</p></header>${hero()}${drafts.filter(l=>l!==heroDraft()).map(l=>`<div class="draft17"><button type="button" data-action="m17-draft" data-id="${l.id}">${sportIcon(l.snapshot.type)}<span><b>המשך תיעוד: ${esc(shortName(l.snapshot.name))}</b><small>${l.date===dateISO()?'היום':longDay(l.date)+' '+dm(l.date)} · נפתח ב־${new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit'}).format(new Date(l.manualEntry?.recordedAt||l.startedAt))}</small></span></button><button type="button" class="x17" data-action="m17-draftdel" data-id="${l.id}" aria-label="מחיקת הטיוטה">${icon('trash')}</button></div>`).join('')}${bodyCard()}${weekCard()}
+  return `<header class="date17"><h1>${longDay(dateISO())}</h1><p>${new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'long'}).format(new Date())} · שבוע ${programWeekForDate(dateISO())}</p></header>${hero()}${drafts.filter(l=>l!==heroDraft()).map(l=>`<div class="draft17"><button type="button" data-action="m17-draft" data-id="${l.id}">${sportIcon(l.snapshot.type)}<span><b>המשך תיעוד: ${esc(shortName(l.snapshot.name))}</b><small>${l.date===dateISO()?'היום':longDay(l.date)+' '+dm(l.date)} · נפתח ב־${new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit'}).format(new Date(l.manualEntry?.recordedAt||l.startedAt))}</small></span></button><button type="button" class="x17" data-action="m17-draftdel" data-id="${l.id}" aria-label="מחיקת הטיוטה">${icon('trash')}</button></div>`).join('')}${MX.xpCard?.()||''}${bodyCard()}${weekCard()}
 <div class="tiles17"><button type="button" data-tab="workout">${icon('strength')}<span>אימון</span></button><button type="button" data-tab="journal">${icon('journal')}<span>יומן</span></button><button type="button" data-tab="library">${icon('library')}<span>ספרייה</span></button><button type="button" data-action="mx-open" data-id="hall">${icon('star')}<span>הישגים</span></button></div>
 ${stripCard()}${rec?card(headline('השיא האחרון','記録')+recordLine(rec)):''}<button type="button" class="ghost17" data-action="recovery">איך אתה מרגיש היום?</button>`;
 };
@@ -3682,7 +3694,7 @@ function renderProfile(){
   const w=MX.wallet(),L=finished();
   return `<header class="date17"><h1>${esc(state.settings.name||'פרופיל')}</h1>${kanji('武')}</header>${card(`<div class="three17"><div>${NUMS(w.level,'big')}<span>רמה</span></div><div>${NUMS(L.length,'big')}<span>אימונים</span></div><div>${NUMS(fmt(w.xp,0),'big')}<span>XP</span></div></div>`)}${card(cloudPanelV12()+'<button type="button" class="link" data-action="safety-backup-center">כל אפשרויות הגיבוי</button>','vault17')}
 ${card(headline('המאמן','師')+`<p class="mut17">מתי להציע להעלות משקל?</p><div class="seg17" role="group" aria-label="כלל העלאה">${btn('raise','10 בכל הסטים',`data-v="all" aria-pressed="${raiseRule()==='all'}"`,raiseRule()==='all'?'on':'')}${btn('raise','10 בסט הראשון',`data-v="first" aria-pressed="${raiseRule()==='first'}"`,raiseRule()==='first'?'on':'')}</div><button type="button" class="line17" data-action="m17-goals"><span><b>יעד סטים שבועי</b><small>${Object.keys(GROUPS).reduce((n,k)=>n+goal(k),0)} סטים · ${goalOf('strength')} כוח · ${goalOf('run')} ריצה</small></span>${icon('chevron')}</button>`)}${bodyWeightCard()}
-${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 17.4</p>'}`;
+${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 17.5</p>'}`;
 }
 installHelpDialog=function(){modal('התקנה באייפון',`<ol class="install-steps section"><li><b>פתח את MOTION ב־Safari</b><span>לא מתוך אפליקציית Claude.</span></li><li><b>שתף ← הוספה למסך הבית</b><span>השאר את ״פתח כיישום אינטרנט״ מופעל ושנה את השם ל־MOTION.</span></li><li><b>פתח מהאייקון והתחבר ל־Claude</b><span>פעם אחת בלבד. הנתונים ייטענו מהגיבוי האונליין.</span></li></ol><div class="hint section">לפתיחה צריך אינטרנט. אם החיבור נופל באמצע אימון, ההזנה נשמרת במכשיר ומגובה כשהוא חוזר.</div>`);};
 
@@ -3742,12 +3754,12 @@ window.addEventListener('click',ev=>{
   else if(a==='ask')askDialog();
 },true);
 window.addEventListener('change',ev=>{if(ev.target.id==='m17-lift'){ui.m17Lift=ev.target.value;render();}});
-Object.assign(window.MX,{weekSets,weekRun,card,headline,btn,kanji,NUMS,dm,nameOf,shortName,setsIn,longDay,setText,wText,stripCard,fmtPlain,heroDraft,ordinalOf,stayOn,autoCommit,commitSet,timedOf,planFor,planSet,shown,weekSets,bestOrder,facts,bodyLog});
+Object.assign(window.MX,{stamp,weekSets,weekRun,card,headline,btn,kanji,NUMS,dm,nameOf,shortName,setsIn,longDay,setText,wText,stripCard,fmtPlain,heroDraft,ordinalOf,stayOn,autoCommit,commitSet,timedOf,planFor,planSet,shown,weekSets,bestOrder,facts,bodyLog});
 })();
 
 /* MOTION 17.3: where each shortcut leads, planning changes, and corrections after a workout. */
 (()=>{
-const {card,headline,btn,kanji,NUMS,dm,nameOf,shortName,setsIn,longDay,stripCard}=window.MX;
+const {card,headline,btn,kanji,NUMS,dm,nameOf,shortName,setsIn,longDay,stripCard,stamp}=window.MX;
 const link=(a,label,attrs='',cls='')=>`<button type="button" data-action="fx-${a}" ${attrs} class="${cls}">${label}</button>`;
 const hideFinish=()=>{const f=$('#finish-layer');f.hidden=true;f.innerHTML='';};
 const tryNow=(change,undo)=>{change();if(safeSave())return true;undo();toast('השמירה נכשלה. שום דבר לא השתנה, אפשר לנסות שוב.');return false;};
@@ -3794,6 +3806,28 @@ function legsCard(){
 function runLoadDialog(){
   const L=state.logs.map(l=>({l,x:MX.runLoad(l)})).filter(y=>y.x).sort((a,b)=>b.l.date.localeCompare(a.l.date));
   modal('עומס הריצה',`<p>עומס = דקות × מאמץ, חלקי 20. נקודה אחת דומה בערך לעומס של סט עבודה.</p><p class="small muted section">המאמץ הוא ממוצע של ה־RPE שהזנת ושל הקצב שלך מול קצב הסף האישי באותו תאריך. הסף מחושב מה־5 ק״מ המהירים שלך עד אז. בלי זמן, הוא מוערך לפי המרחק והקצב הרגיל שלך.</p><p class="small muted section">חלוקה: תאומים 35%, ארבע־ראשי 30%, ישבן 20%, ירך אחורית 15%. זו הערכה, לא מדידה. עומס ריצה לא נספר ביעד הסטים, כי ריצה לא מחליפה אימון כוח לבניית שריר.</p><h3 class="section">כל הריצות</h3>${L.map(({l,x})=>`<button type="button" class="line17" data-action="view-log" data-id="${l.id}"><span><b>${longDay(l.date)} ${dm(l.date)}</b><small>${[x.km?fmt(x.km,2)+' ק״מ':'',x.pace?NUMS(pace(x.pace,1))+' לק״מ':'',x.byRpe?'RPE '+fmt(x.byRpe,1):''].filter(Boolean).join(' · ')}</small></span>${NUMS(fmt(x.total,1),'big')}</button>`).join('')||'<p class="mut17">אין עדיין ריצות.</p>'}`);
+}
+
+/* ---------- XP, points and rewards on the home screen ---------- */
+const RANKS=[[1,'מתחיל','初心'],[4,'לוחם','戦士'],[7,'סמוראי','侍'],[10,'מאסטר','師範'],[14,'אגדה','伝説']],rankOf=n=>RANKS.filter(r=>r[0]<=n).at(-1);
+const partsText=p=>[`אימון ${p.base}`,p.sets?`סטים ${p.sets}`:'',p.km?`ק״מ ${p.km}`:'',p.records?`שיאים ${p.records}`:''].filter(Boolean).join(' · ');
+const perWeek=v=>{const w=[...v.weeks.entries()].filter(([d])=>d>=addDays(dateISO(),-35)&&d<weekWindow()[0]).map(([,x])=>x.xp);return w.length?w.reduce((a,b)=>a+b,0)/w.length:0;};
+function etaText(v,missing){const rate=perWeek(v);if(missing<=0)return 'אפשר לממש עכשיו';const n=rate?Math.ceil(missing/rate):0;return `חסרות ${fmt(missing,0)} נקודות${n?n===1?' · בערך שבוע בקצב שלך':` · בערך ${n} שבועות בקצב שלך`:''}`;}
+function xpCard(){
+  const v=MX.wallet(),[,name,kan]=rankOf(v.level),last=v.logs.at(-1),p=last&&v.by.get(last.id),items=v.w.items.slice().sort((a,b)=>a.cost-b.cost),goal=items.find(i=>i.cost>v.balance)||null,can=items.filter(i=>i.cost<=v.balance).at(-1)||null,show=can||goal,need=[v.week.strength<3?`${3-v.week.strength} כוח`:'',v.week.run<1?'ריצה':''].filter(Boolean).join(' + ');
+  return card(`<button type="button" class="rank-fx" data-action="mx-open" data-id="rewards" aria-label="רמה ${v.level}, ${name}. ${fmt(v.xp,0)} XP. פתיחת התגמולים"><span class="seal17">${v.level}</span><span><b>רמה ${v.level} · ${name}</b><small>עוד ${fmt(v.next-v.xp,0)} XP לרמה ${v.level+1}</small></span>${kanji(kan)}<i class="bar-fx"><b style="width:${Math.min(100,(v.xp-v.floor)/(v.next-v.floor)*100)}%"></b></i></button>
+<div class="three17"><div>${NUMS(fmt(v.balance,0),'big')}<span>נקודות לתגמולים</span></div><div>${NUMS('+'+fmt(v.week.xp,0),'big')}<span>השבוע</span></div><div>${NUMS(v.streak,'big')}<span>שבועות ברצף</span></div></div>
+${last?`<button type="button" class="line17" data-action="view-log" data-id="${last.id}"><span><b>${esc(shortName(last.snapshot.name))} · ${last.date===dateISO()?'היום':dm(last.date)}</b><small>${partsText(p)}</small></span>${NUMS('+'+p.total,'gold big')}</button>`:''}
+<p class="split17 bonus-fx"><span>${v.week.full?'שבוע מלא: בונוס 150 התקבל':'בונוס שבוע מלא, 150 נק׳'}</span><span class="mut17">${v.week.full?'✓':'נשאר: '+need}</span></p>
+${show?`<div class="prize-fx"><span><b>${esc(show.name)}</b><small>${fmt(show.cost,0)} נק׳ · ${etaText(v,show.cost-v.balance)}</small><i class="bar-fx"><b style="width:${Math.min(100,v.balance/show.cost*100)}%"></b></i></span>${can?`<button type="button" class="cream sm" data-action="fx-redeem" data-id="${can.id}">מימוש</button>`:''}</div>`:''}${link('reward',items.length?'תגמול חדש':'הוספת תגמול ראשון','',items.length?'link':'ghost17 last-fx')}`,'xp-fx');
+}
+function rewardDialog(cost=1500){
+  const v=MX.wallet();modal('תגמול חדש',`<p class="small muted">בחר משהו שתרצה לתת לעצמך, וכמה נקודות הוא שווה. יש לך ${fmt(v.balance,0)} נקודות.</p><form id="fx-reward" class="section"><label>מה התגמול?<input name="name" maxlength="80" autocomplete="off" required placeholder="למשל: ארוחה במסעדה"></label><div class="seg17 seg-fx section" role="group" aria-label="גודל התגמול">${[[1500,'קטן'],[4000,'בינוני'],[10000,'גדול']].map(([n,l])=>`<button type="button" data-action="fx-cost" data-v="${n}">${l}<small>${fmt(n,0)}</small></button>`).join('')}</div><label>נקודות<input name="cost" type="number" inputmode="numeric" min="1" max="1000000" required value="${cost}"></label><p id="fx-eta" class="small muted" role="status">${etaText(v,cost-v.balance)}</p><button type="submit" class="cream">שמירה</button></form>`);
+}
+window.addEventListener('input',ev=>{if(ev.target.form?.id==='fx-reward'&&ev.target.name==='cost'){const v=MX.wallet(),n=Math.round(+ev.target.value);$('#fx-eta').textContent=n>0?etaText(v,n-v.balance):'';}});
+function redeem(id){
+  const v=MX.wallet(),i=v.w.items.find(x=>x.id===id);if(!i)return;if(v.balance<i.cost){toast('אין עדיין מספיק נקודות');return;}
+  ask(`לממש את ״${i.name}״ ב־${fmt(i.cost,0)} נקודות? יישארו ${fmt(v.balance-i.cost,0)}. הרמה וה־XP לא יורדים.`,()=>{const old=state.mxRewards.redeemed,row={id:'redeem-'+Date.now(),name:i.name,cost:i.cost,at:Date.now()};if(tryNow(()=>{state.mxRewards.redeemed=[...old,row];},()=>{state.mxRewards.redeemed=old;})){closeModal();render();stamp('מומש');pushUndo('התגמול מומש',()=>{state.mxRewards.redeemed=state.mxRewards.redeemed.filter(x=>x!==row&&x.id!==row.id);safeSave();render();});}},'מימוש');
 }
 
 /* ---------- journal: week, month, history ---------- */
@@ -3857,7 +3891,8 @@ function fromDialog(id){
 /* ---------- 15–16: corrections after finishing, and deletion ---------- */
 function lastDone(l){let best=null;l.exercises.forEach((e,ei)=>e.sets.forEach((s,si)=>{if(!s.done)return;const at=s.mxAt||0;if(!best||at>best.at||at===best.at)best={e,ei,s,si,at};}));return best;}
 const finishNow=showFinish;
-showFinish=function(log,records){finishNow(log,records);const box=$('#finish-layer .finish-actions');if(!box)return;const last=log.snapshot.type==='strength'&&lastDone(log);
+showFinish=function(log,records){finishNow(log,records);const box=$('#finish-layer .finish-actions');if(!box)return;
+  {const v=MX.wallet(),was=MX.wallet(log.id),p=v.by.get(log.id);if(p)box.insertAdjacentHTML('beforebegin',`<div class="won-fx" role="status"><b dir="ltr">+${fmt(v.xp-was.xp,0)} XP</b><span>${partsText(p)}${v.xp-was.xp>p.total?' · שבוע מלא 150':''}</span>${v.level>was.level?`<strong>עלית לרמה ${v.level} · ${rankOf(v.level)[1]}</strong>`:`<span>עוד ${fmt(v.next-v.xp,0)} לרמה ${v.level+1}</span>`}</div>`);}const last=log.snapshot.type==='strength'&&lastDone(log);
   box.querySelector('[data-action="finish-to-progress-v8"]')?.replaceWith(Object.assign(document.createElement('div'),{innerHTML:link('analysis',LEADS[log.snapshot.type],`data-id="${log.id}"`,'secondary')}).firstChild);
   box.insertAdjacentHTML('beforeend',`<div class="fix-fx">${last?link('lastset','תיקון סט אחרון',`data-id="${log.id}"`,'link'):''}${log.snapshot.type==='run'?'':link('minutes','תיקון משך',`data-id="${log.id}"`,'link')}${link('del','מחיקה',`data-id="${log.id}"`,'link danger-txt')}</div>`);};
 let backTo=null;const closeNow=closeModal;
@@ -3884,7 +3919,8 @@ setOptionsV11=function(id,ei,si){optionsNow(id,ei,si);const f=$('#logger-set-for
 window.addEventListener('focusout',ev=>{const d=ev.target.dataset;if(!d?.setField||!ev.target.closest('#main'))return;setTimeout(()=>{const l=logByIdV(d.log),e=l?.exercises[+d.ei],s=e?.sets[+d.si];if(!s||s.done||l.status!=='inprogress'||isManualLogV14(l)||document.activeElement?.dataset?.setField&&document.activeElement.dataset.si===d.si&&document.activeElement.dataset.ei===d.ei)return;const n=e.trackingMode==='duration'?s.seconds:s.reps;if(n>0&&Number.isFinite(s.rir)&&(Number.isFinite(s.weight)||e.bodyweight||loadInfoFor(e).mode==='bodyweight')){s.mxAt=Date.now();toggleSet({dataset:{log:d.log,ei:d.ei,si:d.si}});}},80);});
 
 window.addEventListener('submit',ev=>{
-  const f=ev.target;if(!['fx-from','fx-last','fx-min','fx-set'].includes(f.id))return;ev.preventDefault();ev.stopImmediatePropagation();const v=k=>String(f.elements[k]?.value??'').trim();
+  const f=ev.target;if(!['fx-from','fx-last','fx-min','fx-set','fx-reward'].includes(f.id))return;ev.preventDefault();ev.stopImmediatePropagation();const v=k=>String(f.elements[k]?.value??'').trim();
+  if(f.id==='fx-reward'){const name=v('name'),cost=Math.round(+v('cost')),old=state.mxRewards;if(!name||!(cost>0&&cost<=1e6)){toast('הזן שם וכמות נקודות');return;}if(tryNow(()=>{state.mxRewards={items:[...(old?.items||[]),{id:'reward-'+Date.now(),name,cost}],redeemed:old?.redeemed||[]};},()=>{state.mxRewards=old;})){closeModal();render();toast('התגמול נוסף');}return;}
   if(f.id==='fx-from'){
     const l=logByIdV(f.dataset.id),note=t=>{$('#fx-from-note').textContent=t;},date=v('date');if(!l)return;if(!validDate(date)||!v('name')){note('חסרים שם או תאריך.');return;}
     const list=l.exercises.map((e,i)=>f.elements['on'+i].checked?{...configurationFromActual(e),sets:Math.min(30,Math.max(1,Math.round(+v('sets'+i))||1))}:null).filter(Boolean);if(!list.length){note('צריך להשאיר לפחות תרגיל אחד.');return;}
@@ -3924,6 +3960,9 @@ window.addEventListener('click',ev=>{
   else if(a==='restore')restoreEntry(id);
   else if(a==='purge')ask('למחוק לצמיתות את האימון שבוטל?',()=>{const off=cancelled();if(tryNow(()=>{state.mxCancelled=off.filter(x=>x.entry.id!==id);},()=>{state.mxCancelled=off;})){closeModal();render();}},'מחיקה');
   else if(a==='runload')runLoadDialog();
+  else if(a==='reward')rewardDialog();
+  else if(a==='redeem')redeem(id);
+  else if(a==='cost'){const f=$('#fx-reward').elements.cost;f.value=v;f.dispatchEvent(new Event('input',{bubbles:true}));}
   else if(a==='past')pastDialog();
   else if(a==='from')fromDialog(id);
   else if(a==='lastset')lastSetDialog(logByIdV(id));
@@ -3934,8 +3973,8 @@ window.addEventListener('click',ev=>{
 /* Workout tab: one more way in. */
 const hubNow=renderWorkout;renderWorkout=function(){return hubNow().replace('<button type="button" class="ghost17" data-action="v14-manual-dialog"',link('past','אימון לפי אימון קודם','','ghost17')+'<button type="button" class="ghost17" data-action="v14-manual-dialog"');};
 /* A merge from another copy also brings body weight and cancelled sessions. */
-const applyNow=applyImportedData;applyImportedData=function(mode){const inc=ui.importDataV10?.data;if(mode==='merge'&&inc){const ids=new Set([...state.calendar.map(e=>e.id),...cancelled().map(x=>x.entry.id)]),add=(inc.mxCancelled||[]).filter(x=>!ids.has(x.entry.id));if(add.length)state.mxCancelled=[...cancelled(),...clone(add)];const days=new Set((state.mxBody||[]).map(x=>x.date)),body=(inc.mxBody||[]).filter(x=>!days.has(x.date));if(body.length)state.mxBody=[...(state.mxBody||[]),...clone(body)].sort((a,b)=>a.date.localeCompare(b.date));}return applyNow(mode);};
-Object.assign(window.MX,{goWorkout,goJournal,lastDone});
+const applyNow=applyImportedData;applyImportedData=function(mode){const inc=ui.importDataV10?.data;if(mode==='merge'&&inc){const mine=state.mxRewards||{items:[],redeemed:[]},theirs=inc.mxRewards;if(theirs){const join=(a,b)=>[...a,...clone(b||[]).filter(x=>!a.some(y=>y.id===x.id))];state.mxRewards={items:join(mine.items,theirs.items),redeemed:join(mine.redeemed,theirs.redeemed)};}const ids=new Set([...state.calendar.map(e=>e.id),...cancelled().map(x=>x.entry.id)]),add=(inc.mxCancelled||[]).filter(x=>!ids.has(x.entry.id));if(add.length)state.mxCancelled=[...cancelled(),...clone(add)];const days=new Set((state.mxBody||[]).map(x=>x.date)),body=(inc.mxBody||[]).filter(x=>!days.has(x.date));if(body.length)state.mxBody=[...(state.mxBody||[]),...clone(body)].sort((a,b)=>a.date.localeCompare(b.date));}return applyNow(mode);};
+Object.assign(window.MX,{xpCard,goWorkout,goJournal,lastDone});
 })();
 
 /* ---------- standalone app ---------- */
