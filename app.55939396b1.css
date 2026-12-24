@@ -483,3 +483,4 @@ body:has(.live17) #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
 .now18 #m17-w{width:100%;height:50px;border:1px solid #5A4A35;border-radius:10px;background:#1A1815;font-size:30px!important}.now18 #m17-w.long18{font-size:22px!important}.list18{z-index:110}
 /* 18.2 */
 .bin18{width:44px;height:44px;flex:none;display:grid;place-items:center;margin:-8px 0 -8px -10px;border:0;background:none;color:var(--muted)}.bin18 .icon{width:20px;height:20px}.next17 .hd17 small{margin-inline-start:auto}.none18 h1{margin-bottom:4px}.add18{margin-bottom:0}.stack18{display:grid!important;gap:10px;grid-template-columns:1fr!important}.stack18>*{width:100%;min-height:50px}.danger-txt{color:#F28B7D!important}
+.bin-fx{flex:0 0 52px!important;min-width:52px;min-height:44px;color:var(--muted)}

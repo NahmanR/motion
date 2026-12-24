@@ -1,5 +1,5 @@
 /* One complete version at a time: a new one is stored in full and checked before it replaces the old one. No training data passes through here. */
-const VERSION='1cbbd333f1',CACHE='motion-app-'+VERSION,FILES=["./", "manifest.webmanifest", "app.5c04cf38ba.css", "app.3474e3f2e2.js", "catalog.b4daa473a8.js", "boot.53af86283f.js", "frl-hebrew-500.woff2", "frl-hebrew-700.woff2", "frl-latin-500.woff2", "frl-latin-700.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "run.jpg"];
+const VERSION='81bc428f67',CACHE='motion-app-'+VERSION,FILES=["./", "manifest.webmanifest", "app.55939396b1.css", "app.8f169f30b9.js", "catalog.b4daa473a8.js", "boot.38c0afa4d8.js", "frl-hebrew-500.woff2", "frl-hebrew-700.woff2", "frl-latin-500.woff2", "frl-latin-700.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "run.jpg"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(CACHE);
   try{const got=await Promise.all(FILES.map(async f=>{const r=await fetch(f,{cache:'reload'});if(!r.ok)throw Error(f+' '+r.status);return [f,r];}));
