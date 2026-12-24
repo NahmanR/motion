@@ -493,7 +493,8 @@ body{background:var(--bg)}
 .sheet{border:1px solid #C9A66B3d;border-bottom:0;border-radius:28px 28px 0 0;background:#141715}.sheet-handle{background:#C9A66B80!important}
 #toast{border:1px solid #C9A66B80;background:#1C201D;color:#F2F0E9}
 #bottom-nav{border-color:#C9A66B2e!important;background:#111412!important}
-#backup-status-v12{background:#0C0E0Dd9!important;border-color:#C9A66B24!important}
+/* The strip is gone at his request: the ring round the seal shows the backup, the profile explains it. */
+#backup-status-v12{display:none!important}
 .segmented{border:1px solid #C9A66B2e;border-radius:16px;background:#141715e6}.segmented .active{background:#C9A66B!important;color:#0D100E!important;border-radius:12px;font-weight:600}
 .day-cell.selected{background:#C9A66B!important;color:#0D100E!important;border-color:transparent!important}
 #main .secondary.section{margin-bottom:14px}
@@ -504,7 +505,7 @@ body{background:var(--bg)}
 .cap19t{max-width:124px;color:var(--accent);font-size:15px;font-weight:600;line-height:1.25}
 .end19{width:100%;min-height:54px;margin:6px 0 4px;border:1px solid #C9A66B;border-radius:28px;background:none;color:var(--accent);font-family:inherit;font-weight:600;font-size:17px;line-height:1.2}
 /* The painting: a fixed height, drawn once, scrolls away with the page. */
-body:has(.art19) #main{position:relative}body:not(:has(.live17)):has(#main .art19) :is(#main,#main>section,#main>div){position:static;transform:none;animation:none}#app-shell>#backup-status-v12{position:relative;z-index:2}.art19{position:absolute;z-index:0;top:0;left:calc(50% - 50vw);width:100vw;height:min(370px,48vh);pointer-events:none;background-repeat:no-repeat;background-size:cover;background-position:left top;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}.art19~*{position:relative}.art19.home{height:min(520px,66vh);background-image:linear-gradient(90deg,#0C0E0D00 35%,#0C0E0Dcc),url(art-home.webp)}.art19.path{background-image:linear-gradient(90deg,#0C0E0D1a 30%,#0C0E0Dcc),url(art-path.webp)}.art19.lake{background-image:linear-gradient(#0C0E0D33,#0C0E0D33),url(art-lake.webp)}
+body:has(.art19) #main{position:relative}body:not(:has(.live17)):has(#main .art19) :is(#main,#main>section,#main>div){position:static;transform:none;animation:none}.art19{position:absolute;z-index:0;top:0;left:calc(50% - 50vw);width:100vw;height:min(370px,48vh);pointer-events:none;background-repeat:no-repeat;background-size:cover;background-position:left top;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}.art19~*{position:relative}.art19.home{height:min(520px,66vh);background-image:linear-gradient(90deg,#0C0E0D00 35%,#0C0E0Dcc),url(art-home.webp)}.art19.path{background-image:linear-gradient(90deg,#0C0E0D1a 30%,#0C0E0Dcc),url(art-path.webp)}.art19.lake{background-image:linear-gradient(#0C0E0D33,#0C0E0D33),url(art-lake.webp)}
 .art19.dojo{background-image:linear-gradient(90deg,#0C0E0D33,#0C0E0D99 60%),url(art-dojo.webp)}
 /* workout screen */
 body .live17{position:sticky;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50% - 4px);background:linear-gradient(#0C0E0D 72%,#0C0E0Dd9);display:grid;grid-template-columns:1fr auto 1fr}.live17 .link:first-child{justify-self:start}.live17 .seal-bk{justify-self:end;margin-inline-end:8px}
@@ -538,5 +539,5 @@ body:has(.dots19) .where18{margin-top:4px!important}body:has(.dots19) .ex18{marg
 .tools19{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:10px 0 2px}.count19{display:flex;align-items:center;gap:4px}.count19 b{min-width:58px;text-align:center;font-size:15.5px;font-weight:600}.count19 button{width:44px;height:44px;padding:0;border:1px solid #4A4334;border-radius:50%;background:none;color:var(--text);font-family:inherit;font-size:22px;line-height:1}.count19 button[disabled]{opacity:.35}.body19 .end19{min-height:48px;margin:8px 0 0}
 
 body:not(:has(.live17)) .art19{height:min(440px,58vh)}body:not(:has(.live17)) .art19.home{height:min(560px,70vh)}
-.art19.home~.date17{margin-top:min(112px,14vh)}.date17 p{color:var(--text)}.date17 h1,.date17 p{text-shadow:0 1px 10px #0C0E0D}.hero17 .art17{opacity:.5}
+.art19.home~.date17{margin-top:min(144px,17vh)}.date17 p{color:var(--text)}.date17 h1,.date17 p{text-shadow:0 1px 10px #0C0E0D}.hero17 .art17{opacity:.5}
 .timer-ring{position:relative}#timer-dock .timer-ring .icon{position:absolute;inset:0;width:20px;height:20px;margin:auto;transform:none;color:#4ADE80}#app-shell #active-session-v11{background:#1C201D!important;border-color:#C9A66B40!important}
