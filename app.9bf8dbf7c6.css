@@ -541,3 +541,5 @@ body:has(.dots19) .where18{margin-top:4px!important}body:has(.dots19) .ex18{marg
 body:not(:has(.live17)) .art19{height:min(440px,58vh)}body:not(:has(.live17)) .art19.home{height:min(560px,70vh)}
 .art19.home~.date17{margin-top:min(144px,17vh)}.date17 p{color:var(--text)}.date17 h1,.date17 p{text-shadow:0 1px 10px #0C0E0D}.hero17 .art17{opacity:.5}
 .timer-ring{position:relative}#timer-dock .timer-ring .icon{position:absolute;inset:0;width:20px;height:20px;margin:auto;transform:none;color:#4ADE80}#app-shell #active-session-v11{background:#1C201D!important;border-color:#C9A66B40!important}
+/* No zooming: scrolling both ways stays, pinch and double tap do not. */
+html,body,#app-shell,.sheet{touch-action:pan-x pan-y}[data-action],[data-tab],summary,label{touch-action:pan-x pan-y}.drag-handle,.timeline-pin[data-schedule-handle],.grip18{touch-action:none}
