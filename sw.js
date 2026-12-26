@@ -1,5 +1,5 @@
 /* One complete version at a time: a new one is stored in full and checked before it replaces the old one. No training data passes through here. */
-const VERSION='c97414f5ef',CACHE='motion-app-'+VERSION,FILES=["./", "manifest.webmanifest", "app.5caba3d55f.css", "app.c60161e17f.js", "catalog.b4daa473a8.js", "boot.1eb32a8a8d.js", "data.d15004eece.js", "art-dojo.webp", "art-home.webp", "art-lake.webp", "art-path.webp", "art-rest.webp", "art-road.webp", "art-scroll.webp", "frl-hebrew-500.woff2", "frl-hebrew-700.woff2", "frl-latin-500.woff2", "frl-latin-700.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "run.jpg"];
+const VERSION='a57ac42399',CACHE='motion-app-'+VERSION,FILES=["./", "manifest.webmanifest", "app.79a6b3273d.css", "app.867d95d8a8.js", "catalog.b4daa473a8.js", "boot.41370b0a1e.js", "data.d15004eece.js", "art-dojo.webp", "art-home.webp", "art-lake.webp", "art-path.webp", "art-rest.webp", "art-road.webp", "art-scroll.webp", "frl-hebrew-500.woff2", "frl-hebrew-700.woff2", "frl-latin-500.woff2", "frl-latin-700.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "run.jpg"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(CACHE);
   try{const got=await Promise.all(FILES.map(async f=>{const r=await fetch(f,{cache:'reload'});if(!r.ok)throw Error(f+' '+r.status);return [f,r];}));

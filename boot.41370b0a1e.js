@@ -1,6 +1,6 @@
 /* Installs new versions by itself. Kept apart from the app, so a faulty version can still be replaced by the next one. */
 (()=>{
-const VERSION='c97414f5ef',LABEL='22.0';window.MOTION_VERSION=LABEL+' · '+VERSION;
+const VERSION='a57ac42399',LABEL='23.0';window.MOTION_VERSION=LABEL+' · '+VERSION;
 if(!('serviceWorker'in navigator)||location.protocol!=='https:')return;
 const sw=navigator.serviceWorker,started=Date.now();let shownAt=started,waiting=false,reg=null,had=!!sw.controller,reloading=false;
 /* Reload only when nothing can be interrupted: just after opening or coming back, and never while a workout is open.
