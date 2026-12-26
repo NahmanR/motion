@@ -2720,7 +2720,7 @@ window.visualViewport?.removeEventListener('resize',refreshEntryToolbarV13);
 window.visualViewport?.removeEventListener('scroll',refreshEntryToolbarV13);
 refreshEntryToolbarV13=function(){const focused=document.activeElement;entryTargetV13=focused?.matches?.('#main input[data-set-field]')?focused:null;$('#v13-entry-toolbar')?.remove();document.body.dataset.entryV13='false';document.documentElement.style.removeProperty('--v13-keyboard-gap');};
 const settingsWeightBaseV15=renderSettingsV;
-renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 23.0');};
+renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 24.0');};
 Object.assign(window.FitApp,{render,renderBuilder,renderWorkout,renderSettingsV,renderCompletedLog,manualSummaryV14,manualExerciseCardV14,activeExerciseCard,renderFocusWorkout,previousSetTextV11,setOptionsV11,bulkMemoryDialogV14,keyboardActionV13,sessionMenuDialog,workoutToolsV11,logMetaDialogV,dateCorrectionDialogV15,syncWeightInputsV15,previousPerformanceV15,refreshEntryToolbarV13});
 
 /* New configurations only. Existing plans, logs and custom rest times stay intact. */
@@ -2746,7 +2746,7 @@ configurationFromActual=function(exercise){const config=fromActualRestBaseV151(e
 const validateRestBaseV151=validateAll;
 validateAll=function(data){validateRestBaseV151(data);for(const key of ['defaultCompoundRest','defaultIsolationRest'])if(data.settings[key]!==undefined&&(!Number.isInteger(data.settings[key])||data.settings[key]<1||data.settings[key]>7200))throw Error('זמן מנוחה אינו תקין.');for(const parent of [...data.logs,...data.calendar,...data.templates])for(const ex of parent.exercises||[])if(ex.movementType!==undefined&&!['compound','isolation'].includes(ex.movementType))throw Error('סוג תנועה אינו תקין.');return true;};
 const settingsRestBaseV151=renderSettingsV;
-renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 23.0','MOTION 23.0').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
+renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 24.0','MOTION 24.0').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
 window.addEventListener('submit',event=>{const form=event.target;if(form.id!=='defaults-form'||!form.elements.defaultCompoundRest)return;if(!form.reportValidity())return;const lo=Number(form.elements.defaultRepMin.value),hi=Number(form.elements.defaultRepMax.value);if(lo>hi)return;state.settings.defaultCompoundRest=Number(form.elements.defaultCompoundRest.value);state.settings.defaultIsolationRest=Number(form.elements.defaultIsolationRest.value);},true);
 Object.assign(window.FitApp,{movementClassV151,defaultRestV151,makeExerciseConfig,configurationFromActual,validateAll,renderSettingsV,addSet});
 
@@ -2778,7 +2778,7 @@ renderHome=function(){return homeCategoryBaseV152().replace(/<button\b[^>]*data-
 const progressCategoryBaseV152=renderProgress;
 renderProgress=function(){const html=progressCategoryBaseV152();return ['overview','exercises',undefined].includes(ui.loggerProgressTab)?html.replace('<section class="panel section v14-strength-analysis"',categoryProgressPanelV152()+'<section class="panel section v14-strength-analysis"'):html;};
 const settingsCategoryBaseV152=renderSettingsV;
-renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 23.0','MOTION 23.0');};
+renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 24.0','MOTION 24.0');};
 window.addEventListener('click',event=>{const b=event.target.closest?.('[data-action]');if(!b||!['v152-category','v152-category-point','fullbody-advisor-v9'].includes(b.dataset.action))return;event.preventDefault();event.stopImmediatePropagation();if(b.dataset.action==='fullbody-advisor-v9'){transitionAdvisorDialog();return;}if(b.dataset.action==='v152-category')ui.progressCategoryV152=b.dataset.category;else ui.categoryPointV152=b.dataset.key;render();},true);
 window.addEventListener('change',event=>{const field=event.target;if(!field.closest?.('[data-category-progress]'))return;if(field.name==='categoryMetricV152')ui.categoryMetricV152=field.value;else if(field.name==='categoryPointV152')ui.categoryPointV152=field.value;else return;render();},true);
 window.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.matches?.('[data-action="v152-category-point"]')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}},true);
@@ -3167,7 +3167,7 @@ const baseJournal=renderJournal;renderJournal=function(){
 };
 
 /* ---------- Hub ---------- */
-const VIEWS={hall:['היכל התהילה',hallView],road:['הדרך',()=>MX.roadView()],wrapped:['סיכום חודשי',wrappedView],rewards:['תגמולים',rewardsView],muscle:['מפת שרירים',muscleView],deload:['שבוע פריקה',deloadView],scroll:['מגילה',()=>MX.scrollView()],sig:['חתימת אימון',signatureView],dna:['DNA',dnaView],sim:['תחזית',simView]};
+const VIEWS={hall:['היכל התהילה',()=>MX.hallView()],road:['הדרך',()=>MX.roadView()],wrapped:['סיכום חודשי',wrappedView],rewards:['תגמולים',rewardsView],muscle:['מפת שרירים',muscleView],deload:['שבוע פריקה',deloadView],scroll:['מגילה',()=>MX.scrollView()],sig:['חתימת אימון',signatureView],dna:['DNA',dnaView],sim:['תחזית',simView]};
 function paint(){const v=VIEWS[ui.mxView]?ui.mxView:'hall';$('#modal-body').innerHTML=`<div class="mx" data-mx="${v}"><div class="mx-tabs scroll">${Object.entries(VIEWS).map(([k,x])=>`<button data-action="mx-view" data-id="${k}" class="${k===v?'on':''}">${x[0]}</button>`).join('')}</div>${VIEWS[v][1]()}</div>`;$('#modal-title').textContent=VIEWS[v][0];$('.mx-tabs.scroll .on')?.scrollIntoView({block:'nearest',inline:'center'});}
 function open(view){ui.mxView=view;modal(VIEWS[view][0],'');paint();$('#modal').scrollTop=0;}
 function entryCard(){const v=wallet();return `<section class="mx-entry"><div class="mx-entry-head"><span class="mx-seal" aria-hidden="true">M</span><div><h2>Archive of Strength</h2><small>רמה ${v.level} · ${fmt(v.xp,0)} XP · ${v.logs.length} אימונים${deloadActive()?' · פריקה פעילה':''}</small></div></div><div class="mx-entry-grid">${[['hall','היכל התהילה'],['muscle','מפת שרירים'],['dna','DNA'],['sim','תחזית'],['wrapped','Wrapped'],['rewards','תגמולים'],['sig','חתימה'],['deload','פריקה']].map(([k,l])=>`<button data-action="mx-open" data-id="${k}">${l}</button>`).join('')}</div></section>`;}
@@ -3195,7 +3195,7 @@ window.addEventListener('click',event=>{
 window.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.mx-zone')){e.preventDefault();ui.mxMuscle=e.target.dataset.id;paint();}});
 window.addEventListener('change',e=>{if(e.target.id==='mx-sig'){ui.mxSig=e.target.value;paint();}else if(e.target.id==='mx-period'){ui.mxPeriod=e.target.value;paint();}});
 window.addEventListener('input',e=>{if(e.target.id!=='mx-search')return;e.stopImmediatePropagation();ui.mxQuery=e.target.value;paint();const i=$('#mx-search');i.focus();i.setSelectionRange(i.value.length,i.value.length);},true);
-window.MX={download,xpParts,runLoad,runLoadBetween,exerciseIndex,wrappedData,wallet,muscleData,dnaAxes,deloadSignals,progression,runs};
+window.MX={openHub:open,hallList:hallView,download,xpParts,runLoad,runLoadBetween,exerciseIndex,wrappedData,wallet,muscleData,dnaAxes,deloadSignals,progression,runs};
 })();
 
 (()=>{
@@ -3703,7 +3703,7 @@ function bodyWeightCard(){const b=bodyLog(),last=b.at(-1);return card(headline('
 const deepProgress=renderProgress;
 renderProgress=function(){
   const idx=MX.exerciseIndex().filter(r=>r.sessions.some(s=>s.top)).sort((a,b)=>b.sessions.length-a.sessions.length),sel=idx.find(r=>r.key===ui.m17Lift)||idx[0],pts=sel?sel.sessions.filter(s=>s.top).map(s=>({d:s.date,v:s.top.weight})):[],week=weekWindow()[0],note=state.mxWeekly;
-  return `<header class="date17"><h1>התקדמות</h1>${kanji('進歩')}</header>${MX.roadCard()}${card(headline('היכל התהילה','殿堂',`<button type="button" class="link" data-action="mx-open" data-id="hall">כל השיאים</button>`)+(records(4).map(recordLine).join('')||'<p class="mut17">השיאים יופיעו אחרי האימון הראשון.</p>'))}
+  return `<header class="date17"><h1>התקדמות</h1>${kanji('進歩')}</header>${MX.roadCard()}${MX.hallCard()}
 ${sel?card(headline('מגמת כוח','力')+`<select id="m17-lift" class="sel17" aria-label="תרגיל">${idx.slice(0,40).map(r=>`<option value="${esc(r.key)}" ${r===sel?'selected':''}>${esc(r.name)} · ${r.sessions.length}</option>`).join('')}</select><p class="mut17">הסט הכבד בכל אימון, ${esc(sel.unit)}</p>${trend(pts,sel.name)}`):''}${MX.stuckCard()}${MX.runsCard()}${bodyWeightCard()}
 <div class="tiles17 t4">${[['muscle','מפת שרירים'],['wrapped','סיכום חודשי'],['rewards','תגמולים'],['deload','פריקה']].map(([k,l])=>`<button type="button" data-action="mx-open" data-id="${k}"><span>${l}</span></button>`).join('')}</div><button type="button" class="ghost17 more23b" data-action="d23-more" aria-expanded="${!!ui.m23More}">${ui.m23More?'פחות':'עוד'}</button>${ui.m23More?`<div class="tiles17 t4">${[['scroll','מגילה'],['dna','DNA'],['sim','תחזית'],['sig','חתימת אימון']].map(([k,l])=>`<button type="button" data-action="mx-open" data-id="${k}"><span>${l}</span></button>`).join('')}${btn('ask','<span>שאלה ל־Claude</span>')}${btn('deep','<span>ניתוח מפורט</span>',`aria-expanded="${!!ui.m17Deep}"`)}</div>`:''}${ui.m17Deep?`<div id="deep17">${deepProgress()}</div>`:''}`;
 };
@@ -3749,7 +3749,7 @@ function renderProfile(){
   const w=MX.wallet(),L=finished();
   return `<header class="date17"><h1>${esc(state.settings.name||'פרופיל')}</h1>${kanji('武')}</header>${card(`<div class="three17"><div>${NUMS(w.level,'big')}<span>רמה</span></div><div>${NUMS(L.length,'big')}<span>אימונים</span></div><div>${NUMS(fmt(w.xp,0),'big')}<span>XP</span></div></div>`)}${card(cloudPanelV12()+'<button type="button" class="link" data-action="safety-backup-center">כל אפשרויות הגיבוי</button>','vault17')}
 ${card(headline('המאמן','師')+`<p class="mut17">מתי להציע להעלות משקל? הסף: 8 חזרות בתרגיל מורכב, 10 בבידוד. אפשר לשנות לכל תרגיל בתפריט שלו באימון.</p><div class="seg17" role="group" aria-label="כלל העלאה">${btn('raise','הסף בכל הסטים',`data-v="all" aria-pressed="${raiseRule()==='all'}"`,raiseRule()==='all'?'on':'')}${btn('raise','הסף בסט הראשון',`data-v="first" aria-pressed="${raiseRule()==='first'}"`,raiseRule()==='first'?'on':'')}</div><button type="button" class="line17" data-action="m17-goals"><span><b>יעד סטים שבועי</b><small>${Object.keys(GROUPS).reduce((n,k)=>n+goal(k),0)} סטים · ${goalOf('strength')} כוח · ${goalOf('run')} ריצה</small></span>${icon('chevron')}</button>`)}${MX.liveSettings()}${bodyWeightCard()}
-${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 23.0</p>'}`;
+${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 24.0</p>'}`;
 }
 installHelpDialog=function(){modal('התקנה באייפון',`<ol class="install-steps section"><li><b>פתח את MOTION ב־Safari</b><span>לא מתוך אפליקציית Claude.</span></li><li><b>שתף ← הוספה למסך הבית</b><span>השאר את ״פתח כיישום אינטרנט״ מופעל ושנה את השם ל־MOTION.</span></li><li><b>פתח מהאייקון והתחבר ל־Claude</b><span>פעם אחת בלבד. הנתונים ייטענו מהגיבוי האונליין.</span></li></ol><div class="hint section">לפתיחה צריך אינטרנט. אם החיבור נופל באמצע אימון, ההזנה נשמרת במכשיר ומגובה כשהוא חוזר.</div>`);};
 
@@ -4846,16 +4846,21 @@ const sigOf=s=>weekOpen(s).map(e=>`${e.id}@${e.date}`).join('|');
 function calState(s){const was=cal().sent?.[s];if(was===undefined)return 'new';const ahead=x=>x.split('|').filter(p=>p&&p.split('@')[1]>=dateISO()).join('|');return ahead(was)===sigOf(s)?'sent':'stale';}
 function calDialog(s){
   const L=weekOpen(s),c=cal();if(!L.length){toast('אין אימונים מתוכננים קדימה בשבוע הזה');return;}
-  modal('שליחה ליומן האייפון',`<form id="d23-cal" data-week="${s}"><p class="mut17">${dm(s)} עד ${dm(addDays(s,6))}. השעות מוצעות לפי השעות שבהן אתה באמת מתחיל.</p>${L.map(e=>`<label class="cal23"><span><b>${esc(nameE(e))}</b><small>${longDay(e.date)} ${dm(e.date)}</small></span><input type="time" name="t-${e.id}" value="${e.time||usual(e.date)}" required aria-label="שעה, ${esc(nameE(e))}"></label>`).join('')}
+  modal(ios()?'השבוע ליומן':'שליחה ליומן האייפון',`<form id="d23-cal" data-week="${s}"><p class="mut17">${dm(s)} עד ${dm(addDays(s,6))}. השעות מוצעות לפי השעות שבהן אתה באמת מתחיל.</p>${L.map(e=>`<label class="cal23"><span><b>${esc(nameE(e))}</b><small>${longDay(e.date)} ${dm(e.date)}</small></span><input type="time" name="t-${e.id}" value="${e.time||usual(e.date)}" required aria-label="שעה, ${esc(nameE(e))}"></label>`).join('')}
 <label class="cal23"><span><b>התראה לפני כל אימון</b></span><select name="alert">${[[10,'10 דקות'],[30,'חצי שעה'],[60,'שעה'],[120,'שעתיים']].map(([v,l])=>`<option value="${v}" ${v===(c.alert||60)?'selected':''}>${l}</option>`).join('')}</select></label>
 <label class="check20"><input type="checkbox" name="plan" ${c.plan===undefined?'checked':''}><span><b>תזכורת קבועה לתכנן שבוע</b><small>${c.plan===undefined?'חוזרת כל שבוע, עד שתמחק אותה ביומן':'כבר נשלחה. לסמן רק כדי לשלוח שוב'}</small></span></label><div class="pick20"><label>יום<select name="planDay">${[[5,'שישי'],[6,'שבת'],[0,'ראשון']].map(([v,l])=>`<option value="${v}" ${v===(c.plan??6)?'selected':''}>${l}</option>`).join('')}</select></label><label>שעה<input type="time" name="planTime" value="${c.planTime||'20:00'}" required></label></div>
-<button type="submit" class="cream">שליחה ליומן</button></form><p class="mut17">בחלון שייפתח בוחרים ביומן ומאשרים "הוספת הכול". אם תזיז אימון אחר כך, צריך לשלוח שוב.</p>${b23('direct','היומן לא נפתח? פתיחה ישירה','','link')}`);
+<button type="submit" class="cream">${ios()?'העתקת השבוע':'שליחה ליומן'}</button></form><p class="mut17">${ios()?'מדביקים בשיחה עם Claude באייפון, והוא מוסיף ליומן.':'בחלון שייפתח בוחרים ביומן ומאשרים "הוספת הכול".'} אם תזיז אימון אחר כך, צריך לשלוח שוב.</p>${ios()?'':b23('direct','היומן לא נפתח? פתיחה ישירה','','link')}`);
 }
 function planEvent(day,time){
   let d=dateISO();while(new Date(d+'T12:00:00').getDay()!==day)d=addDays(d,1);const at=d.replaceAll('-','')+'T'+time.replace(':','')+'00',m=+time.slice(0,2)*60+ +time.slice(3)+15,end=m<1440?d.replaceAll('-','')+'T'+String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0')+'00':at;
   return ['BEGIN:VEVENT','UID:motion-plan-week@motion.local',`DTSTAMP:${icsStamp(Date.now())}`,`DTSTART:${at}`,`DTEND:${end}`,`RRULE:FREQ=WEEKLY;BYDAY=${DAY2[day]}`,`SUMMARY:${icsEscape('לתכנן את השבוע ב־MOTION')}`,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY',`DESCRIPTION:${icsEscape('לתכנן את השבוע')}`,'END:VALARM','TRANSP:TRANSPARENT','END:VEVENT'].map(icsFold).join('\r\n')+'\r\n';
 }
 function weekIcs(L,plan){const ev=L.map(e=>/BEGIN:VEVENT[\s\S]*END:VEVENT\r\n/.exec(buildCalendarIcs({...e,name:nameE(e)}))[0]);if(plan)ev.push(planEvent(plan[0],plan[1]));return ['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','METHOD:PUBLISH','PRODID:-//MOTION//Week//HE'].join('\r\n')+'\r\n'+ev.join('')+'END:VCALENDAR\r\n';}
+/* An app on the iPhone's Home Screen cannot hand the calendar a file it made itself. There the week is copied as text, for Claude to add. */
+const ios=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,ALERT={10:'10 דקות',30:'חצי שעה',60:'שעה',120:'שעתיים'};
+function calText(L,alert,plan){return `תוסיף ליומן האייפון שלי את האימונים האלה, עם התראה ${ALERT[alert]||alert+' דקות'} לפני כל אחד. קודם תבדוק שהם לא כבר שם.\n${L.map(e=>`- ${nameE(e)}: ${longDay(e.date)} ${dm(e.date)}.${e.date.slice(0,4)} בשעה ${e.time}, ${calendarDurationFor(e)} דקות`).join('\n')}${plan?`\nותוסיף תזכורת שחוזרת כל ${['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'][plan[0]]} ב־${plan[1]}: לתכנן את השבוע ב־MOTION`:''}`;}
+async function copyText(t,box){let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch{box?.focus();box?.select();try{ok=document.execCommand('copy');}catch{}}toast(ok?'השבוע הועתק':'ההעתקה נחסמה. סמן את הטקסט והעתק');}
+function copyDialog(x){modal('השבוע ליומן',`<p class="mut17">מדביקים את זה בשיחה עם Claude באייפון, והוא מוסיף ליומן אחרי שתאשר.</p><textarea id="d23-text" class="copy23" readonly rows="8">${esc(x.say)}</textarea><div class="stack section">${b23('copy','העתקה','','cream')}<button type="button" class="link" data-action="close-modal">סיום</button></div>`);copyText(x.say,$('#d23-text'));}
 let lastIcs=null;
 function openIcs(){if(!lastIcs)return;const url=URL.createObjectURL(new Blob([lastIcs.text],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.rel='noopener';if(/iPad|iPhone|iPod/.test(navigator.userAgent))a.target='_blank';else a.download=lastIcs.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 function prepare(f){
@@ -4863,10 +4868,10 @@ function prepare(f){
   for(const e of L){const t=f.elements['t-'+e.id]?.value;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t||'')){toast('חסרה שעה');return null;}const c=clone(e);c.time=t;c.calendarAlert=alert;c.calendarSequence=(e.calendarSequence||0)+(e.calendarExportedAt?1:0);c.calendarExportedAt=Date.now();c.calendarExportSignature=calendarEventSignature(c);ids.set(e.id,c);}
   const plan=f.elements.plan.checked?[+f.elements.planDay.value,f.elements.planTime.value]:null,sent=Object.fromEntries(Object.entries({...was?.sent,[s]:sigOf(s)}).sort().slice(-6));
   state.calendar=old.map(e=>ids.get(e.id)||e);state.settings.mxCal={...was,alert,sent,...(plan?{plan:plan[0],planTime:plan[1]}:{})};if(!safeSave()){state.calendar=old;state.settings.mxCal=was;return null;}
-  return lastIcs={text:weekIcs([...ids.values()],plan),name:`motion-week-${s}.ics`};
+  return lastIcs={text:weekIcs([...ids.values()],plan),name:`motion-week-${s}.ics`,say:calText([...ids.values()],alert,plan)};
 }
-async function sendCal(f){const x=prepare(f);if(!x)return;render();try{const file=new File([x.text],x.name,{type:'text/calendar'});if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return;}}catch(e){if(e?.name==='AbortError')return;}openIcs();}
-const calButton=s=>{const n=weekOpen(s).length;if(!n)return '';const st=calState(s);return b23('cal',`${icon('calendar')||''}${st==='stale'?'השבוע השתנה. לשלוח שוב ליומן':st==='sent'?'נשלח ליומן. שליחה מחדש':'שליחה ליומן האייפון'}`,`data-week="${s}"`,'ghost17 cal23b '+(st==='stale'?'stale':''));};
+async function sendCal(f){const x=prepare(f);if(!x)return;render();if(ios())return copyDialog(x);try{const file=new File([x.text],x.name,{type:'text/calendar'});if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return;}}catch(e){if(e?.name==='AbortError')return;}openIcs();}
+const calButton=s=>{const n=weekOpen(s).length;if(!n)return '';const st=calState(s);return b23('cal',`${icon('calendar')||''}${ios()?st==='stale'?'השבוע השתנה. להעתיק שוב ליומן':'העתקת השבוע ליומן':st==='stale'?'השבוע השתנה. לשלוח שוב ליומן':st==='sent'?'נשלח ליומן. שליחה מחדש':'שליחה ליומן האייפון'}`,`data-week="${s}"`,'ghost17 cal23b '+(st==='stale'?'stale':''));};
 MX.calButton=calButton;
 
 /* ---------- today does not work out ---------- */
@@ -4893,7 +4898,7 @@ function cant(kind,id,date){
   else if(kind==='full')change('האימון המלא חזר',()=>swapIn(e,c=>{if(c.smartOriginalExercises){c.exercises=c.smartOriginalExercises;delete c.smartOriginalExercises;}delete c.mxLight;}));
   else if(kind==='move')change(`עבר ל${longDay(date)}`,()=>{swapIn(e,c=>{c.date=date;const t=c.time;resetCalendarBridge(c);c.time=t;});state.restDays=state.restDays.filter(r=>r.date!==date);});
   else change('היום יום מנוחה',()=>{state.calendar=state.calendar.filter(x=>x!==e);if(!plansOn(e.date).length&&!state.restDays.some(r=>r.date===e.date))state.restDays=[...state.restDays,{id:uid('rest'),date:e.date,notes:'',createdAt:Date.now()}];});
-  if(sent&&(kind==='move'||kind==='skip'))setTimeout(()=>toast('האימון הזה כבר ביומן האייפון. כדאי לעדכן שם'),2600);
+  if(sent&&(kind==='move'||kind==='skip'))setTimeout(()=>toast('אם האימון כבר ביומן האייפון, כדאי לעדכן גם שם'),2600);
 }
 MX.cantLine=e=>e.date===dateISO()&&!entryLog(e)?e.mxLight&&e.smartOriginalExercises?`<div class="cl23"><span>גרסה קלה</span>${b23('full','להחזיר את המלא',`data-id="${e.id}"`,'link')}${b23('cant','היום לא מסתדר',`data-id="${e.id}"`,'link')}</div>`:`<div class="cl23">${b23('cant','היום לא מסתדר',`data-id="${e.id}"`,'link')}</div>`:'';
 /* The original comes back in full through the old menu too. */
@@ -4925,9 +4930,99 @@ MX.coachCard=()=>`<section class="coach23" aria-label="המאמן">${kanji('師'
 
 /* ---------- presses ---------- */
 window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action^="d23-"]');if(!b||b.disabled)return;ev.preventDefault();ev.stopImmediatePropagation();const a=b.dataset.action.slice(4),d=b.dataset;
-  if(a==='cal')calDialog(d.week);else if(a==='direct'){const f=$('#d23-cal');if(f&&prepare(f)){render();openIcs();}}else if(a==='cant')cantDialog(d.id);else if(a==='more'){ui.m23More=!ui.m23More;render();}else cant(a,d.id,d.date);},true);
+  if(a==='cal')calDialog(d.week);else if(a==='direct'){const f=$('#d23-cal');if(f&&prepare(f)){render();openIcs();}}else if(a==='copy')copyText($('#d23-text')?.value||'',$('#d23-text'));else if(a==='cant')cantDialog(d.id);else if(a==='more'){ui.m23More=!ui.m23More;render();}else cant(a,d.id,d.date);},true);
 window.addEventListener('submit',ev=>{if(ev.target.id!=='d23-cal')return;ev.preventDefault();ev.stopImmediatePropagation();sendCal(ev.target);},true);
 Object.assign(window.MX,{coachLine,calDialog,calState,weekIcs,planEvent,freeDays,lightOf,usualTime:usual,cantDialog});
+})();
+/* MOTION 24: the hall of fame as a wall of swords. Every record that fell is one more blow of the hammer, and the blade grows with it.
+ * Drawn from the logs. Kept in settings: mxCrown, the sword the person hung in the middle. */
+(()=>{
+const {card,headline,NUMS,dm,shortName,longDay,kanji,wText,tidy}=window.MX;
+const b24=(a,label,attrs='',cls='')=>`<button type="button" data-action="d24-${a}" ${attrs} class="${cls}">${label}</button>`;
+const mix=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;},still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.dataset.motion==='off';
+const CLASS=[[0,'להב גולמי','素'],[1,'טאנטו','短刀'],[3,'וואקיזאשי','脇差'],[6,'קטאנה','刀'],[10,'אודאצ׳י','大太刀']],classOf=n=>CLASS.filter(c=>n>=c[0]).at(-1),nextClass=n=>CLASS.find(c=>c[0]>n);
+/* The wrap of the handle tells the muscle. */
+const WRAP={chest:'#A5352A',back:'#33506B',shoulders:'#B0803C',biceps:'#6D4A6B',triceps:'#6D4A6B',quads:'#4B6A4A',hams:'#4B6A4A',calves:'#4B6A4A',abs:'#7A6A55'},PARTS=[['chest','חזה',['chest']],['back','גב',['back']],['shoulders','כתפיים',['shoulders']],['arms','ידיים',['biceps','triceps']],['legs','רגליים',['quads','hams','calves']],['abs','בטן',['abs']]];
+
+/* ---------- the swords ---------- */
+const byTop=s=>s.top?s.top.weight+s.top.reps/1000:null;
+function sword(r){
+  const S=r.sessions.filter(s=>s.top||r.mode==='bodyweight'),p=MX.progression(r,r.mode==='bodyweight'?s=>s.reps:byTop);if(!p.best)return null;
+  const log=logByIdV(p.best.s.logId),ex=log?.exercises.find(e=>loadIdentity(e)===r.key);if(!ex)return null;const group=Object.keys(MX.GROUPS).find(k=>MX.GROUPS[k][1].includes(ex.muscle))||'other',blows=[{date:S[0].date,s:S[0]},...p.events.map(e=>({date:e.date,s:S.find(s=>s.logId===e.logId)}))];
+  return {r,p,ex,group,n:p.events.length,best:p.best.s,first:S[0],blows,date:p.best.s.date,name:tidy(r.name),count:S.length,fresh:p.events.length>0&&dayDiff(dateISO(),p.best.s.date)<=14};
+}
+/* A load whose meaning was never defined stays in the list only: it cannot be compared fairly. */
+const swords=()=>MX.exerciseIndex().filter(r=>!['assistance','legacy'].includes(r.mode)).map(sword).filter(Boolean).sort((a,b)=>b.n-a.n||b.date.localeCompare(a.date));
+const crownOf=L=>L.find(x=>x.r.key===state.settings.mxCrown)||L[0];
+const mark=(x,s)=>x.r.mode==='bodyweight'?NUMS(s.reps)+' חזרות':NUMS(`${wText(x.ex,s.top.weight)} × ${s.top.reps}`),unit=x=>inputUnitV15(x.ex)==='lb'||x.r.mode==='bodyweight'?'':x.r.mode==='perHand'?' ק״ג, כל יד':' ק״ג';
+const lengthOf=n=>70+178*(1-Math.exp(-n/5.2));
+let ids=0;
+/* Handle on the right, point on the left. 340 × 46. */
+function blade(x,big=false){
+  const id='k24'+(++ids),L=lengthOf(x.n),g=250,t=g-L,s=L*.05,h=mix(x.r.key),c=WRAP[x.group]||'#6B624E',top=k=>17-s*4*k*(1-k),low=k=>28.5-s*4*k*(1-k)*.86,X=k=>g-L*k,raw=!x.n;
+  const line=(f,a,b)=>{let p='';for(let i=0;i<=16;i++){const k=a+(b-a)*i/16;p+=`${i?'L':''}${X(k).toFixed(1)} ${f(k).toFixed(1)}`;}return p;},tipK=1-Math.min(.12,13/L);
+  let ham='';for(let i=0;i<=40;i++){const k=i/40*tipK;ham+=`${i?'L':'M'}${X(k).toFixed(1)} ${(low(k)-3.4-1.5*Math.sin(i*(.9+(h%7)*.09)+(h>>>4)%6)-.7*Math.sin(i*2.3+h%5)).toFixed(1)}`;}
+  const outline=`M${line(top,0,tipK)}Q${(t+3).toFixed(1)} ${(top(1)+2).toFixed(1)} ${t.toFixed(1)} ${(low(1)-5).toFixed(1)}Q${(t+5).toFixed(1)} ${(low(1)-.5).toFixed(1)} ${line(low,tipK,0)}Z`;
+  const dia=Array.from({length:6},(_,i)=>`<path d="M${266+i*11.6} 23l5.8-5.6 5.8 5.6-5.8 5.6z"/>`).join('');
+  return `<svg class="blade24" viewBox="${big?`${(t-8).toFixed(0)} 0 ${(348-t).toFixed(0)} 46`:'0 0 340 46'}" aria-hidden="true"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${raw?'#5B5750':'#8F9794'}"/><stop offset=".38" stop-color="${raw?'#736D63':'#E9E8E1'}"/><stop offset=".56" stop-color="${raw?'#5D5850':'#A9B0AD'}"/><stop offset="1" stop-color="${raw?'#4A463F':'#F7F5EE'}"/></linearGradient><linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(42 33 26)"/><stop offset=".45" stop-color="rgb(91 74 57)"/><stop offset="1" stop-color="rgb(21 16 12)"/></linearGradient><clipPath id="${id}c"><path d="${outline}"/></clipPath></defs>
+<path d="${outline}" transform="translate(0 6)" fill="#000" opacity=".38"/><g class="steel"><path d="${outline}" fill="url(#${id}a)"/>${raw?'':`<g clip-path="url(#${id}c)"><path d="${ham}L${X(tipK).toFixed(1)} 40L${g} 40Z" fill="#fff" opacity=".5"/><path d="M${line(k=>top(k)+4.2,0,tipK)}" fill="none" stroke="#5E6663" stroke-width=".9" opacity=".7"/></g>`}<path d="${outline}" fill="none" stroke="#070A08" stroke-width=".6" opacity=".6"/>${big&&x.n?marks(x,X,top,low,tipK):''}</g>
+<rect x="${g-1}" y="14.5" width="6" height="16.5" rx="1.6" fill="#C9A66B"/><ellipse cx="258" cy="23" rx="4.2" ry="14" fill="#8C6F45"/><ellipse cx="257" cy="23" rx="3" ry="13" fill="#D8B67C"/><rect x="262" y="15" width="74" height="16" rx="5" fill="url(#${id}h)"/><g fill="${c}">${dia}</g><path d="M262 16.4h72M262 29.6h72" stroke="${c}" stroke-width="2.2"/><rect x="331" y="14" width="7" height="18" rx="3" fill="#C9A66B"/></svg>`;
+}
+/* On the big blade: an inlay where every record fell, first to last. */
+function marks(x,X,top,low,tipK){const m=x.blows.length;return x.blows.map((_,i)=>{const k=m<2?.5:.06+(tipK-.12)*i/(m-1),y=(top(k)+low(k))/2-.6,last=i===m-1;return `<circle cx="${X(k).toFixed(1)}" cy="${y.toFixed(1)}" r="${last?3.4:2.1}" fill="${last?'#C23B2B':'#C9A66B'}" stroke="#0D100E" stroke-width=".9"/>`;}).join('');}
+const times=n=>n===1?'נשבר פעם אחת':`נשבר ${n} פעמים`;
+
+/* ---------- the hall ---------- */
+function shrine(x,open=true){
+  const inner=`<img src="art-hall.webp" alt="" width="1080" height="497"><span class="sun24">${blade(x)}</span><span class="cap24"><small>${x.n?classOf(x.n)[1]+' · '+times(x.n):'להב גולמי'}</small><b>${esc(x.name)}</b><strong>${mark(x,x.best)}<i>${unit(x)}</i></strong></span>`;
+  return open?b24('sword',inner,`data-key="${esc(x.r.key)}" aria-label="${esc(x.name)}, השיא ${x.r.mode==='bodyweight'?x.best.reps+' חזרות':wText(x.ex,x.best.top.weight)+' כפול '+x.best.top.reps}"`,'shrine24'):`<div class="shrine24">${inner}</div>`;
+}
+const rack=x=>b24('sword',`<span class="top24"><b>${esc(x.name)}</b><strong>${mark(x,x.best)}</strong></span>${blade(x)}<span class="low24"><small>${x.n?`${classOf(x.n)[1]} · ${times(x.n)}`:x.count>1?'עוד לא נשבר':'נמדד פעם אחת'}</small><small>${x.fresh?'<em lang="ja">新</em> ':''}${dm(x.date)}</small></span>`,`data-key="${esc(x.r.key)}"`,'rack24');
+/* Three arrows for the runs: each one flies further when its record falls. */
+function arrows(){
+  const R=MX.runs(),best=(L,v,low)=>{let b=null,n=0;for(const x of L){const y=v(x);if(b===null)b={x,y};else if(low?y<b.y-1e-9:y>b.y+1e-9){b={x,y};n++;}}return b&&{...b,n};},five=best(R.filter(x=>x.km>=5&&x.km<=5.2),x=>x.pace,true),far=best(R,x=>x.km),quick=best(R,x=>x.pace,true),hms=s=>clock(Math.round(s)*1000).replace(/^0(?=\d:)/,'');
+  return [five&&['5 ק״מ',hms(five.x.sec),five],far&&['הכי רחוק',fmt(far.x.km,2)+' ק״מ',far],quick&&['הקצב המהיר',hms(quick.x.pace)+' לק״מ',quick]].filter(Boolean).map(([t,v,a])=>`<button type="button" class="rack24 arr24" data-action="mx-source" data-id="${a.x.logId}"><span class="top24"><b>${t}</b><strong><bdi>${v}</bdi></strong></span>${arrow(a.n)}<span class="low24"><small>${a.n?times(a.n):'השיא הראשון'}</small><small>${dm(a.x.date)}</small></span></button>`).join('');
+}
+function arrow(n){const L=lengthOf(n)+58,t=332-L;return `<svg class="blade24" viewBox="0 0 340 30" aria-hidden="true"><path d="M${t+12} 19H330" stroke="#000" stroke-width="3" opacity=".35"/><g class="steel"><path d="M${t+12} 15H330" stroke="#B08A58" stroke-width="2.6"/><path d="M${t} 15l17-5.5-4 5.5 4 5.5z" fill="#E9E8E1"/><path d="M${t+17} 13.4h9v3.2h-9z" fill="#A5352A"/></g>${[0,1].map(k=>`<path d="M${296+k*0} ${k?16.4:13.6}l8 ${k?8:-8}h24l-7 ${k?-8:8}z" fill="${k?'#8E8879':'#D9D3C3'}"/><path d="M${309} ${k?17:13}l5 ${k?7:-7}" stroke="#A5352A" stroke-width="2.4"/>`).join('')}<rect x="328" y="12.4" width="5" height="5.2" rx="1.5" fill="#C9A66B"/></svg>`;}
+const oldHall=MX.hallList;
+MX.hallView=function(){
+  const L=swords();if(!L.length)return '<p class="mut17">החרב הראשונה תיתלה כאן אחרי אימון הכוח הראשון.</p>';
+  const top=crownOf(L),have=PARTS.filter(([,,g])=>L.some(x=>g.includes(x.group))),f=have.find(p=>p[0]===ui.m24Part),rest=L.filter(x=>x!==top&&(!f||f[2].includes(x.group))),made=rest.filter(x=>x.n),raw=rest.filter(x=>!x.n),sum=L.reduce((n,x)=>n+x.n,0),fresh=L.filter(x=>x.fresh).length;
+  return `<div class="hall24 ${ui.m24Drawn||still()?'':'draw24'}">${shrine(top)}<div class="three17 sum24"><div>${NUMS(L.filter(x=>x.n).length,'big')}<span>חרבות</span></div><div>${NUMS(sum,'big')}<span>שיאים שנשברו</span></div><div>${NUMS(fresh,'big')}<span>חדשות, שבועיים</span></div></div>
+<div class="part24" role="group" aria-label="לפי שריר">${b24('part','הכול','data-id=""',f?'':'on')}${have.map(([k,l,g])=>b24('part',`<i style="background:${WRAP[g[0]]}"></i>${l}`,`data-id="${k}" aria-pressed="${f?.[0]===k}"`,f?.[0]===k?'on':'')).join('')}</div>
+<section class="wall24">${made.map(rack).join('')||`<p class="mut17">${f&&f[2].includes(top.group)?'החרב של השריר הזה תלויה במרכז.':'כאן עוד לא נשבר שיא.'}</p>`}${raw.length?`<h3>עוד לא חושלו</h3>${raw.map(rack).join('')}`:''}</section>
+${f?'':(a=>a?`<section class="wall24"><h3>ריצה</h3>${a}</section>`:'')(arrows())}
+<p class="mut17">כל שיא שנשבר הוא מכת פטיש, והלהב מתארך. שיא: משקל גבוה יותר, או יותר חזרות באותו משקל.</p>
+<details class="list24" ${ui.m24List?'open':''}><summary>כל המספרים ברשימה</summary>${oldHall()}</details></div>`;
+};
+function swordDialog(key){
+  const L=swords(),x=L.find(x=>x.r.key===key);if(!x)return;const nx=nextClass(x.n),raise=MX.raiseList(true).find(r=>r.key===exerciseKey(x.ex)),bw=x.r.mode==='bodyweight',step=raise&&!bw&&raise.to>x.best.top.weight?`${NUMS(wText(x.ex,raise.to))}${unit(x)}, ולו חזרה אחת`:bw?`${NUMS(x.best.reps+1)} חזרות`:`${NUMS(`${wText(x.ex,x.best.top.weight)} × ${x.best.top.reps+1}`)}`,one=Math.max(0,...x.r.sessions.map(s=>s.e1||0)),vol=Math.max(0,...x.r.sessions.map(s=>s.volume||0)),crown=crownOf(L)===x,gain=!bw&&x.n?x.best.top.weight-x.first.top.weight:0;
+  modal(x.name,`<div class="sword24 ${still()?'':'draw24'}"><div class="big24">${blade(x,true)}</div><p class="class24">${kanji(classOf(x.n)[2])} <b>${classOf(x.n)[1]}</b></p><p class="rec24">${mark(x,x.best)}<i>${unit(x)}</i></p><p class="mut17">${longDay(x.date)} ${dm(x.date)}${gain>.01?` · ${NUMS('+'+wText(x.ex,gain))}${unit(x)} מאז ${dm(x.first.date)}`:''}</p>
+<p class="next24"><small>המכה הבאה</small>${step}${nx?`<small>${nx[0]-x.n===1?'עוד שיא אחד':`עוד ${nx[0]-x.n} שיאים`} והיא ${nx[1]}</small>`:''}</p>
+<h3>איך היא חושלה</h3><ol class="forge24">${x.blows.map((b,i)=>`<li class="${i===x.blows.length-1?'last':''}"><button type="button" data-action="mx-source" data-id="${b.s.logId}"><span>${dm(b.date)}</span><b>${mark(x,b.s)}</b><small>${i?(d=>d>.01?'+'+wText(x.ex,d)+(inputUnitV15(x.ex)==='lb'?'':' ק״ג'):bw?`+${b.s.reps-x.blows[i-1].s.reps} חזרות`:'יותר חזרות')(bw?0:b.s.top.weight-x.blows[i-1].s.top.weight):'התחלה'}</small></button></li>`).reverse().join('')}</ol>
+${bw?'':`<div class="split17"><span>1RM מוערך ${NUMS(inputUnitV15(x.ex)==='lb'?fmt(one/.45359237,0)+' lb':fmt(one,0))}${inputUnitV15(x.ex)==='lb'?'':' ק״ג'}</span><span class="mut17">נפח שיא ${NUMS(fmt(vol,0))} ק״ג</span></div>`}
+<div class="stack section">${crown?'<p class="mut17 mid24">החרב הזאת תלויה במרכז ההיכל.</p>':b24('crown','לתלות במרכז ההיכל',`data-key="${esc(x.r.key)}"`,'cream')}<button type="button" class="link" data-action="exercise-history" data-id="${esc(exerciseKey(x.ex))}">כל ההיסטוריה של התרגיל</button>${b24('back','חזרה להיכל','','link')}</div></div>`);
+}
+/* On the progress screen: the hall itself, and the last swords that grew. */
+MX.hallCard=function(){
+  const L=swords();if(!L.length)return card(headline('היכל התהילה','殿堂')+'<p class="mut17">החרב הראשונה תיתלה כאן אחרי אימון הכוח הראשון.</p>');const top=crownOf(L),last=L.filter(x=>x!==top&&x.n).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2);
+  return card(headline('היכל התהילה','殿堂',b24('open','לכל החרבות','','link'))+shrine(top)+`<div class="wall24">${last.map(rack).join('')}</div>`,'hallc24');
+};
+/* A record that fell in this workout: the sword that grew, on the finish screen. */
+const finish24=showFinish;
+showFinish=function(log,records){
+  finish24(log,records);if(log.snapshot.type!=='strength'||log.status!=='completed')return;const at=$('#finish-layer .rate21')||$('#finish-layer .step22');if(!at)return;const L=swords().filter(x=>x.n&&x.best.logId===log.id).sort((a,b)=>b.n-a.n);if(!L.length)return;
+  at.insertAdjacentHTML('beforebegin',`<section class="won24 ${still()?'':'draw24'}"><h3>${L.length===1?'הלהב התארך':`${L.length} להבים התארכו`}</h3>${L.slice(0,2).map(x=>`<div class="rack24"><span class="top24"><b>${esc(x.name)}</b><strong>${mark(x,x.best)}</strong></span>${blade(x)}</div>`).join('')}</section>`);
+};
+window.addEventListener('click',ev=>{
+  const b=ev.target.closest?.('[data-action^="d24-"]');if(b){ev.preventDefault();ev.stopImmediatePropagation();const a=b.dataset.action.slice(4);
+    if(a==='sword')swordDialog(b.dataset.key);else if(a==='part'){ui.m24Part=b.dataset.id;ui.m24Drawn=true;const y=$('#modal').scrollTop;MX.openHub('hall');$('#modal').scrollTop=y;const on=$('.part24 .on'),box=on?.parentElement;if(box)box.scrollLeft+=on.getBoundingClientRect().left-box.getBoundingClientRect().left-(box.clientWidth-on.offsetWidth)/2;}
+    else if(a==='crown'){const old=state.settings.mxCrown;state.settings.mxCrown=b.dataset.key;if(!safeSave()){state.settings.mxCrown=old;return;}render();ui.m24Drawn=false;MX.openHub('hall');$('#modal').scrollTop=0;}
+    else{ui.m24Drawn=a==='back';if(a==='open')ui.m24Part='';MX.openHub('hall');}return;}
+  if(ev.target.closest?.('[data-action="mx-open"][data-id="hall"],[data-action="mx-view"][data-id="hall"]')){ui.m24Drawn=false;}
+},true);
+document.addEventListener('toggle',ev=>{if(ev.target.classList?.contains('list24'))ui.m24List=ev.target.open;},true);
+Object.assign(window.MX,{swords,swordDialog,bladeLength:lengthOf,swordClass:classOf});
 })();
 
 /* ---------- standalone app ---------- */
