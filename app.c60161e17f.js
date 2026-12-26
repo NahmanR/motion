@@ -2720,7 +2720,7 @@ window.visualViewport?.removeEventListener('resize',refreshEntryToolbarV13);
 window.visualViewport?.removeEventListener('scroll',refreshEntryToolbarV13);
 refreshEntryToolbarV13=function(){const focused=document.activeElement;entryTargetV13=focused?.matches?.('#main input[data-set-field]')?focused:null;$('#v13-entry-toolbar')?.remove();document.body.dataset.entryV13='false';document.documentElement.style.removeProperty('--v13-keyboard-gap');};
 const settingsWeightBaseV15=renderSettingsV;
-renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 21.1');};
+renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 22.0');};
 Object.assign(window.FitApp,{render,renderBuilder,renderWorkout,renderSettingsV,renderCompletedLog,manualSummaryV14,manualExerciseCardV14,activeExerciseCard,renderFocusWorkout,previousSetTextV11,setOptionsV11,bulkMemoryDialogV14,keyboardActionV13,sessionMenuDialog,workoutToolsV11,logMetaDialogV,dateCorrectionDialogV15,syncWeightInputsV15,previousPerformanceV15,refreshEntryToolbarV13});
 
 /* New configurations only. Existing plans, logs and custom rest times stay intact. */
@@ -2746,7 +2746,7 @@ configurationFromActual=function(exercise){const config=fromActualRestBaseV151(e
 const validateRestBaseV151=validateAll;
 validateAll=function(data){validateRestBaseV151(data);for(const key of ['defaultCompoundRest','defaultIsolationRest'])if(data.settings[key]!==undefined&&(!Number.isInteger(data.settings[key])||data.settings[key]<1||data.settings[key]>7200))throw Error('זמן מנוחה אינו תקין.');for(const parent of [...data.logs,...data.calendar,...data.templates])for(const ex of parent.exercises||[])if(ex.movementType!==undefined&&!['compound','isolation'].includes(ex.movementType))throw Error('סוג תנועה אינו תקין.');return true;};
 const settingsRestBaseV151=renderSettingsV;
-renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 21.1','MOTION 21.1').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
+renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 22.0','MOTION 22.0').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
 window.addEventListener('submit',event=>{const form=event.target;if(form.id!=='defaults-form'||!form.elements.defaultCompoundRest)return;if(!form.reportValidity())return;const lo=Number(form.elements.defaultRepMin.value),hi=Number(form.elements.defaultRepMax.value);if(lo>hi)return;state.settings.defaultCompoundRest=Number(form.elements.defaultCompoundRest.value);state.settings.defaultIsolationRest=Number(form.elements.defaultIsolationRest.value);},true);
 Object.assign(window.FitApp,{movementClassV151,defaultRestV151,makeExerciseConfig,configurationFromActual,validateAll,renderSettingsV,addSet});
 
@@ -2778,7 +2778,7 @@ renderHome=function(){return homeCategoryBaseV152().replace(/<button\b[^>]*data-
 const progressCategoryBaseV152=renderProgress;
 renderProgress=function(){const html=progressCategoryBaseV152();return ['overview','exercises',undefined].includes(ui.loggerProgressTab)?html.replace('<section class="panel section v14-strength-analysis"',categoryProgressPanelV152()+'<section class="panel section v14-strength-analysis"'):html;};
 const settingsCategoryBaseV152=renderSettingsV;
-renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 21.1','MOTION 21.1');};
+renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 22.0','MOTION 22.0');};
 window.addEventListener('click',event=>{const b=event.target.closest?.('[data-action]');if(!b||!['v152-category','v152-category-point','fullbody-advisor-v9'].includes(b.dataset.action))return;event.preventDefault();event.stopImmediatePropagation();if(b.dataset.action==='fullbody-advisor-v9'){transitionAdvisorDialog();return;}if(b.dataset.action==='v152-category')ui.progressCategoryV152=b.dataset.category;else ui.categoryPointV152=b.dataset.key;render();},true);
 window.addEventListener('change',event=>{const field=event.target;if(!field.closest?.('[data-category-progress]'))return;if(field.name==='categoryMetricV152')ui.categoryMetricV152=field.value;else if(field.name==='categoryPointV152')ui.categoryPointV152=field.value;else return;render();},true);
 window.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.matches?.('[data-action="v152-category-point"]')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}},true);
@@ -3167,7 +3167,7 @@ const baseJournal=renderJournal;renderJournal=function(){
 };
 
 /* ---------- Hub ---------- */
-const VIEWS={hall:['היכל התהילה',hallView],scroll:['מגילה',()=>MX.scrollView()],sig:['חתימת אימון',signatureView],wrapped:['סיכום חודשי',wrappedView],rewards:['תגמולים',rewardsView],muscle:['מפת שרירים',muscleView],dna:['DNA',dnaView],sim:['תחזית',simView],deload:['שבוע פריקה',deloadView]};
+const VIEWS={hall:['היכל התהילה',hallView],scroll:['מגילה',()=>MX.scrollView()],road:['הדרך',()=>MX.roadView()],sig:['חתימת אימון',signatureView],wrapped:['סיכום חודשי',wrappedView],rewards:['תגמולים',rewardsView],muscle:['מפת שרירים',muscleView],dna:['DNA',dnaView],sim:['תחזית',simView],deload:['שבוע פריקה',deloadView]};
 function paint(){const v=VIEWS[ui.mxView]?ui.mxView:'hall';$('#modal-body').innerHTML=`<div class="mx" data-mx="${v}"><div class="mx-tabs scroll">${Object.entries(VIEWS).map(([k,x])=>`<button data-action="mx-view" data-id="${k}" class="${k===v?'on':''}">${x[0]}</button>`).join('')}</div>${VIEWS[v][1]()}</div>`;$('#modal-title').textContent=VIEWS[v][0];$('.mx-tabs.scroll .on')?.scrollIntoView({block:'nearest',inline:'center'});}
 function open(view){ui.mxView=view;modal(VIEWS[view][0],'');paint();$('#modal').scrollTop=0;}
 function entryCard(){const v=wallet();return `<section class="mx-entry"><div class="mx-entry-head"><span class="mx-seal" aria-hidden="true">M</span><div><h2>Archive of Strength</h2><small>רמה ${v.level} · ${fmt(v.xp,0)} XP · ${v.logs.length} אימונים${deloadActive()?' · פריקה פעילה':''}</small></div></div><div class="mx-entry-grid">${[['hall','היכל התהילה'],['muscle','מפת שרירים'],['dna','DNA'],['sim','תחזית'],['wrapped','Wrapped'],['rewards','תגמולים'],['sig','חתימה'],['deload','פריקה']].map(([k,l])=>`<button data-action="mx-open" data-id="${k}">${l}</button>`).join('')}</div></section>`;}
@@ -3701,7 +3701,7 @@ function bodyWeightCard(){const b=bodyLog(),last=b.at(-1);return card(headline('
 const deepProgress=renderProgress;
 renderProgress=function(){
   const idx=MX.exerciseIndex().filter(r=>r.sessions.some(s=>s.top)).sort((a,b)=>b.sessions.length-a.sessions.length),sel=idx.find(r=>r.key===ui.m17Lift)||idx[0],pts=sel?sel.sessions.filter(s=>s.top).map(s=>({d:s.date,v:s.top.weight})):[],week=weekWindow()[0],note=state.mxWeekly;
-  return `<header class="date17"><h1>התקדמות</h1>${kanji('進歩')}</header>${MX.scrollCard()}${card(headline('היכל התהילה','殿堂',`<button type="button" class="link" data-action="mx-open" data-id="hall">כל השיאים</button>`)+(records(4).map(recordLine).join('')||'<p class="mut17">השיאים יופיעו אחרי האימון הראשון.</p>'))}
+  return `<header class="date17"><h1>התקדמות</h1>${kanji('進歩')}</header>${MX.scrollCard()}${MX.roadCard()}${card(headline('היכל התהילה','殿堂',`<button type="button" class="link" data-action="mx-open" data-id="hall">כל השיאים</button>`)+(records(4).map(recordLine).join('')||'<p class="mut17">השיאים יופיעו אחרי האימון הראשון.</p>'))}
 ${sel?card(headline('מגמת כוח','力')+`<select id="m17-lift" class="sel17" aria-label="תרגיל">${idx.slice(0,40).map(r=>`<option value="${esc(r.key)}" ${r===sel?'selected':''}>${esc(r.name)} · ${r.sessions.length}</option>`).join('')}</select><p class="mut17">הסט הכבד בכל אימון, ${esc(sel.unit)}</p>${trend(pts,sel.name)}`):''}${MX.stuckCard()}${MX.runsCard()}${bodyWeightCard()}
 ${card(headline('המאמן של Claude','師')+`${note?`<div class="note17"><small>${note.week===week?'השבוע':'שבוע '+dm(note.week)}</small>${para(note.text)}</div>`:'<p class="mut17">סיכום קצר לפי האימונים שלך: מה עבד, מה חסר ומה לשנות.</p>'}<div class="act17">${btn('weekly',note?.week===week?'סיכום מחדש':'סיכום השבוע','','cream')}${btn('ask','שאלה','','link')}</div><p class="tiny17">${inClaude()?'נשלח לניתוח ב־Claude רק כשאתה לוחץ, ונספר במכסה של המנוי.':'MOTION מכינה את הנתונים והשאלה, ואתה מדביק אותם בשיחה עם Claude.'}</p>`)}
 <div class="tiles17 t4">${[['scroll','מגילה'],['muscle','מפת שרירים'],['dna','DNA'],['sim','תחזית'],['wrapped','סיכום חודשי'],['rewards','תגמולים'],['sig','חתימה'],['deload','פריקה']].map(([k,l])=>`<button type="button" data-action="mx-open" data-id="${k}"><span>${l}</span></button>`).join('')}${btn('deep','<span>ניתוח מפורט</span>',`aria-expanded="${!!ui.m17Deep}"`)}</div>${ui.m17Deep?`<div id="deep17">${deepProgress()}</div>`:''}`;
@@ -3748,7 +3748,7 @@ function renderProfile(){
   const w=MX.wallet(),L=finished();
   return `<header class="date17"><h1>${esc(state.settings.name||'פרופיל')}</h1>${kanji('武')}</header>${card(`<div class="three17"><div>${NUMS(w.level,'big')}<span>רמה</span></div><div>${NUMS(L.length,'big')}<span>אימונים</span></div><div>${NUMS(fmt(w.xp,0),'big')}<span>XP</span></div></div>`)}${card(cloudPanelV12()+'<button type="button" class="link" data-action="safety-backup-center">כל אפשרויות הגיבוי</button>','vault17')}
 ${card(headline('המאמן','師')+`<p class="mut17">מתי להציע להעלות משקל? הסף: 8 חזרות בתרגיל מורכב, 10 בבידוד. אפשר לשנות לכל תרגיל בתפריט שלו באימון.</p><div class="seg17" role="group" aria-label="כלל העלאה">${btn('raise','הסף בכל הסטים',`data-v="all" aria-pressed="${raiseRule()==='all'}"`,raiseRule()==='all'?'on':'')}${btn('raise','הסף בסט הראשון',`data-v="first" aria-pressed="${raiseRule()==='first'}"`,raiseRule()==='first'?'on':'')}</div><button type="button" class="line17" data-action="m17-goals"><span><b>יעד סטים שבועי</b><small>${Object.keys(GROUPS).reduce((n,k)=>n+goal(k),0)} סטים · ${goalOf('strength')} כוח · ${goalOf('run')} ריצה</small></span>${icon('chevron')}</button>`)}${MX.liveSettings()}${bodyWeightCard()}
-${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 21.1</p>'}`;
+${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 22.0</p>'}`;
 }
 installHelpDialog=function(){modal('התקנה באייפון',`<ol class="install-steps section"><li><b>פתח את MOTION ב־Safari</b><span>לא מתוך אפליקציית Claude.</span></li><li><b>שתף ← הוספה למסך הבית</b><span>השאר את ״פתח כיישום אינטרנט״ מופעל ושנה את השם ל־MOTION.</span></li><li><b>פתח מהאייקון והתחבר ל־Claude</b><span>פעם אחת בלבד. הנתונים ייטענו מהגיבוי האונליין.</span></li></ol><div class="hint section">לפתיחה צריך אינטרנט. אם החיבור נופל באמצע אימון, ההזנה נשמרת במכשיר ומגובה כשהוא חוזר.</div>`);};
 
@@ -4601,7 +4601,7 @@ function effortRow(l){const v=l.sessionRPE;return `<div class="eff21" role="grou
 const effortHint='<small class="hint21"><span>1 קל מאוד</span><span>10 מרבי</span></small>';
 const unrated=()=>doneAll().filter(l=>strengthLog(l)&&!rated(l)&&l.date>=addDays(dateISO(),-7));
 function setEffort(id,n){const l=logByIdV(id);if(!l)return;const old=l.sessionRPE;l.sessionRPE=old===n?null:n;if(!safeSave()){l.sessionRPE=old;return;}
-  document.querySelectorAll(`.eff21 [data-id="${id}"]`).forEach(b=>{const on=+b.dataset.v===l.sessionRPE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+  document.querySelectorAll(`.eff21 [data-id="${id}"]`).forEach(b=>{const on=+b.dataset.v===l.sessionRPE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});MX.inked?.(l);}
 function rateDialog(){const L=unrated();if(!L.length){toast('כל האימונים מהשבוע האחרון דורגו');return;}modal('כמה קשה היה?',`<p class="mut17">הדירוג עוזר לזהות מתי הגוף צריך שבוע קל. לחיצה אחת לכל אימון.</p>${L.reverse().map(l=>`<h3 class="rh21">${esc(shortName(l.snapshot.name))} · ${longDay(l.date)} ${dm(l.date)}</h3>${effortRow(l)}`).join('')}${effortHint}<button type="button" class="cream" data-action="close-modal">סיום</button>`);}
 const finish21=showFinish;
 showFinish=function(log,records){finish21(log,records);if(!strengthLog(log))return;const at=$('#finish-layer .score20')||$('#finish-layer .roll20')||$('#finish-layer .won-fx')||$('#finish-layer .finish-actions');at?.insertAdjacentHTML('beforebegin',`<section class="rate21"><h3>כמה קשה היה האימון?</h3>${effortRow(log)}${effortHint}</section>`);};
@@ -4724,6 +4724,96 @@ window.addEventListener('submit',ev=>{const f=ev.target;if(f.id!=='d21-away')ret
   state.settings.mxAway=[...old,{id:uid('away'),from,to,why:f.elements.why.value}];if(ids.size)state.calendar=cal.filter(e=>!ids.has(e.id));if(!safeSave()){back();return;}
   pushUndo(ids.size?`נשמר. ${ids.size} אימונים הוסרו`:'נשמר',()=>{back();safeSave();render();});closeModal();render();toast('הרצף נשמר');},true);
 Object.assign(window.MX,{warmPlan,warmLine,addWarm,awayOn,awayWeek,weekSum,dueWeek,unrated,posterDialog,drawPoster,say,storeInfo,weekDialog21,awayDialog});
+})();
+/* MOTION 22: a seal for every finished workout, and the old road from Edo to Kyoto. Both are drawn from the logs; nothing new is stored.
+ * Distances: the walking table of Kawaguchi City (cumulative km from Nihonbashi). Inn counts: the survey of 1843. */
+(()=>{
+const {card,headline,NUMS,dm,shortName,longDay,kanji}=window.MX;
+const doneAll=()=>state.logs.filter(l=>l.status==='completed').sort((a,b)=>a.date.localeCompare(b.date)||(a.startedAt||0)-(b.startedAt||0));
+const isWork=s=>s.done&&setTypeV13(s)!=='warmup',workSets=l=>(l.exercises||[]).reduce((n,e)=>n+e.sets.filter(isWork).length,0),mix=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.dataset.motion==='off';
+
+/* ---------- the seal ---------- */
+const FAM={chest:['胸','חזה'],back:['背','גב'],shoulders:['肩','כתפיים'],arms:['腕','ידיים'],legs:['脚','רגליים'],abs:['腹','בטן'],upper:['上','פלג עליון'],full:['全','כל הגוף'],run:['走','ריצה'],padel:['球','פאדל'],other:['動','אימון']};
+const PART={chest:'chest',back:'back',shoulders:'shoulders',biceps:'arms',triceps:'arms',quads:'legs',hams:'legs',calves:'legs',abs:'abs'};
+function family(l){
+  const t=l.snapshot.type;if(t==='run'||t==='padel')return t;if(t!=='strength')return 'other';const n={};let all=0;
+  for(const e of l.exercises||[]){const k=Object.keys(MX.GROUPS).find(k=>MX.GROUPS[k][1].includes(e.muscle)),c=e.sets.filter(isWork).length;if(k&&c){n[PART[k]]=(n[PART[k]]||0)+c;all+=c;}}
+  if(!all)return 'other';const legs=(n.legs||0)/all;if(legs>=.55)return 'legs';if(legs>=.25)return 'full';const [k,c]=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];return c/all>=.5?k:'upper';
+}
+/* The person's own rating; without one, the repetitions left in reserve; without those, the middle. */
+function effortOf(l){const own=[l.sessionRPE,l.run?.rpe].find(x=>Number.isFinite(x)&&x>0);if(own)return [Math.max(1,Math.min(10,own)),'rated'];const r=(l.exercises||[]).flatMap(e=>e.sets.filter(isWork).map(s=>s.rir)).filter(Number.isFinite);return r.length?[Math.max(1,10-r.reduce((a,b)=>a+b,0)/r.length),'rir']:[6,'none'];}
+let seals=0;
+function seal(l,cls=''){
+  const f=family(l),[e]=effortOf(l),r=mix(l.id),bit=(k,m)=>(r>>>k)%m,ink=(.42+.058*e).toFixed(2),turn=bit(3,13)-6,strength=l.snapshot.type==='strength',id='s22'+(++seals),wear=Math.round((10-e)*1.6)+2;let nick='';
+  for(let i=0;i<wear;i++){const q=Math.imul(r^(i*2654435761),1597334677)>>>0;nick+=`<circle cx="${3+q%34}" cy="${3+(q>>>8)%34}" r="${(.4+((q>>>16)%9)/9).toFixed(1)}"/>`;}
+  const shape=f==='run'?'<circle cx="20" cy="20" r="16.5"/>':f==='padel'?'<path d="M12 3.5h16L36.5 12v16L28 36.5H12L3.5 28V12z"/>':`<path d="M5 ${3+bit(5,2)}L${34+bit(7,3)} 3Q37 3 37 6L${36+bit(9,2)} 34Q37 37 34 37L${6-bit(11,2)} 37Q3 37 3 34L${3+bit(13,2)} 6Q3 4 5 4z"/>`;
+  return `<svg class="seal22 ${cls}" viewBox="0 0 40 40" aria-hidden="true" style="--turn:${turn}deg"><defs><mask id="${id}"><rect width="40" height="40" fill="#fff"/><g fill="#000">${nick}</g></mask></defs><g mask="url(#${id})"><g ${strength||f==='other'?`fill="#C23B2B" fill-opacity="${ink}"`:`fill="#C23B2B" fill-opacity=".12" stroke="#D2493A" stroke-opacity="${ink}" stroke-width="2.6"`}>${shape}</g><text x="20" y="28.6" text-anchor="middle" font-size="24" font-weight="700" lang="ja" fill="${strength||f==='other'?'#F6EFE2':'#E0604F'}" fill-opacity="${strength||f==='other'?1:Math.min(1,+ink+.15)}">${FAM[f][0]}</text></g></svg>`;
+}
+const sealName=l=>FAM[family(l)][1];
+
+/* the month */
+const journal22=renderJournal;
+renderJournal=function(){
+  const by={};for(const l of state.logs)if(l.status==='completed')(by[l.date]||=[]).push(l);
+  let any=false;const html=journal22().replace(/data-date="(\d{4}-\d\d-\d\d)"([^>]*)>(<b>\d+<\/b>)<span class="day-dots mx-dots">(.*?)<\/span>/g,(m,d,rest,num,dots)=>{const L=by[d];if(!L)return m;any=true;const left=dots.replaceAll('<i class="mx-done"></i>','');return `data-date="${d}"${rest.replace(/aria-label="([^"]*)"/,(q,t)=>`aria-label="${t}: ${L.map(sealName).join(', ')}"`)}>${num}<span class="day-dots mx-dots seals22 ${L.length>1?'two22':''}">${L.slice(0,2).map(l=>seal(l)).join('')}${left}</span>`;});
+  if(!any)return html;const one=doneAll().at(-1);
+  return html.replace('<span><i class="mx-done"></i>הושלם</span>',`<span>${seal(one,'mini22')}הושלם</span>`).replace(/(<div class="mx-legend mx-journal-legend">.*?<\/div>)/,`$1<button type="button" class="link page22" data-action="d22-page">דף החותמות</button>`);
+};
+function pageDialog(m=ui.month||startOfMonth(dateISO())){
+  const key=m.slice(0,7),L=doneAll().filter(l=>l.date.startsWith(key)),title=new Intl.DateTimeFormat('he-IL',{month:'long',year:'numeric'}).format(new Date(key+'-15T12:00:00')),kinds=[...new Set(doneAll().map(family))],shift=n=>{const d=new Date(key+'-15T12:00:00');d.setMonth(d.getMonth()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-01`;},first=doneAll()[0]?.date.slice(0,7);
+  modal('דף החותמות',`<div class="nav22"><button type="button" class="pm19" data-action="d22-page" data-m="${shift(-1)}" aria-label="החודש הקודם" ${!first||key<=first?'disabled':''}>${icon('arrow')}</button><b>${title}</b><button type="button" class="pm19 next22" data-action="d22-page" data-m="${shift(1)}" aria-label="החודש הבא" ${key>=dateISO().slice(0,7)?'disabled':''}>${icon('arrow')}</button></div>
+${L.length?`<div class="wall22">${L.map(l=>`<button type="button" data-action="d22-log" data-id="${l.id}" aria-label="${esc(shortName(l.snapshot.name))}, ${longDay(l.date)} ${dm(l.date)}, מאמץ ${effortOf(l)[0].toFixed(0)}">${seal(l)}<small>${dm(l.date)}</small></button>`).join('')}</div>`:'<p class="mut17">אין אימונים שהושלמו בחודש הזה.</p>'}
+<h3>מה כתוב בחותמת</h3><div class="key22">${kinds.map(k=>`<span><i lang="ja">${FAM[k][0]}</i>${FAM[k][1]}</span>`).join('')}</div><p class="mut17">שריר מקבל סימן משלו כשהיו לו לפחות חצי מהסטים. מרובע: כוח. עיגול: ריצה. דיו כהה ומלא: אימון קשה, לפי הדירוג שלך, ואם אין דירוג, לפי ה־RIR.</p>`);
+}
+
+/* ---------- the road ---------- */
+const ROAD=[['ניהונבאשי','日本橋',0,'הגשר שממנו מודדים את כל הדרכים.'],['שינגאווה','品川',7.9,'התחנה הראשונה, השער של אדו. 93 פונדקים.'],['קוואסאקי','川崎',17.7,'מיד אחרי המעבורת על נהר רוקוגו.'],['קנגאווה','神奈川',27.5],['הודוגאיה','保土ヶ谷',32.4],['טוצוקה','戸塚',41.2],['פוג׳יסאווה','藤沢',49.1],['היראצוקה','平塚',62.8],['אואיסו','大磯',65.7],['אודווארה','小田原',81.4,'95 פונדקים, רגע לפני הטיפוס להאקונה.'],['האקונה','箱根',98,'מעבר ההרים הקשה של הדרך.'],['מישימה','三島',112.8,'הצד השני של ההר.'],['נומאזו','沼津',118.7],['הארה','原',124.6],['יושיווארה','吉原',136.4,'היום זו העיר פוג׳י.'],['קאנבארה','蒲原',147.6],['יואי','由比',151.5],['אוקיצו','興津',160.7],['אג׳ירי','江尻',164.8],['פוצ׳ו','府中',175.4],['מאריקו','鞠子',181.1],['אוקאבה','岡部',189],['פוג׳יאדה','藤枝',195.8],['שימאדה','島田',204.5],['קאנאיה','金谷',208.4],['ניסאקה','日坂',214.9],['קאקגאווה','掛川',222],['פוקורואי','袋井',231.6],['מיצוקה','見付',237.5],['האמאמאצו','浜松',254,'94 פונדקים. חצי הדרך מאחוריך.'],['מאיסאקה','舞坂',264.9],['אראי','新居',270.8],['שיראסוקה','白須賀',277.3],['פוטאגאווה','二川',283.1],['יושידה','吉田',289.2],['גויו','御油',299.5],['אקאסאקה','赤坂',301.2],['פוג׳יקאווה','藤川',310],['אוקאזאקי','岡崎',316.7,'112 פונדקים.'],['צ׳יריו','池鯉鮒',331.7,'עיירה של כותנה ויריד סוסים.'],['נארומי','鳴海',342.8],['מייה','宮',349.3,'העיירה הגדולה בדרך, 247 פונדקים. מכאן ממשיכים בסירה.'],['קוואנה','桑名',376.8,'סוף ההפלגה, הקטע היחיד בדרך שעובר בים.'],['יוקאיצ׳י','四日市',389.5],['אישיאקושי','石薬師',400.3],['שונו','庄野',403],['קאמיאמה','亀山',410.9],['סקי','関',416.8],['סאקאשיטה','坂下',423.3],['צוצ׳יאמה','土山',433.1],['מינאקוצ׳י','水口',443.7],['אישיבה','石部',457.4],['קוסאצו','草津',469.2,'כאן מצטרפת דרך ההרים, הנקאסנדו.'],['אוצו','大津',483.6,'התחנה האחרונה.'],['קיוטו','三条大橋',495.4,'הגשר סנג׳ו אוהאשי. סוף הדרך.']];
+const END=ROAD.at(-1)[2],SEA=42,km1=n=>fmt(n,1);
+function stepKm(l){const t=l.snapshot.type;if(t==='run')return Math.max(0,l.run?.km||0);if(t==='strength')return workSets(l)/10;const m=(l.elapsedMs||0)/60000||l.manualEntry?.durationMinutes||0;return Math.min(6,m/30);}
+function roadData(){
+  const L=doneAll(),reach={};let sum=0;for(const l of L){const a=sum;sum+=stepKm(l);for(let n=Math.floor(a/END);n<=Math.floor(sum/END);n++)ROAD.forEach((s,i)=>{const at=n*END+s[2];if(i&&at>a+1e-9&&at<=sum+1e-9)reach[n+':'+i]=l;});}
+  const lap=Math.floor((sum+1e-9)/END),here=sum-lap*END,next=ROAD.findIndex(s=>s[2]>here+1e-9),from=addDays(dateISO(),-27),per=L.filter(l=>l.date>=from).reduce((n,l)=>n+stepKm(l),0)/28,left=END-here;
+  return {total:sum,lap,here,next,last:next-1,left,per,eta:per>.05?addDays(dateISO(),Math.ceil(left/per)):null,reach,first:L[0]?.date||null,n:L.length};
+}
+const etaText=d=>d.eta?`בקצב של ארבעת השבועות האחרונים: ${dayDiff(d.eta,dateISO())<45?`קיוטו ב־${dm(d.eta)}`:`קיוטו ב${new Intl.DateTimeFormat('he-IL',{month:'long',year:'numeric'}).format(new Date(d.eta+'T12:00:00'))}`}.`:'';
+/* The whole road as one line, right to left. */
+const roadY=k=>30+11*Math.sin(k/27)+6*Math.sin(k/11+1),roadX=k=>588-k/END*576;
+function roadLine(d){
+  const path=(a,b)=>{let p='';for(let k=a;k<b;k+=4)p+=`${p?'L':'M'}${roadX(k).toFixed(1)} ${roadY(k).toFixed(1)}`;return p+`${p?'L':'M'}${roadX(b).toFixed(1)} ${roadY(b).toFixed(1)}`;},x=roadX(d.here),y=roadY(d.here);
+  return `<svg class="line22" viewBox="0 0 600 60" role="img" aria-label="${km1(d.here)} מתוך ${km1(END)} ק״מ"><path d="${path(d.here,END)}" class="far"/><path d="${path(0,Math.max(.1,d.here))}" class="ink"/>${ROAD.map((s,i)=>`<circle cx="${roadX(s[2]).toFixed(1)}" cy="${roadY(s[2]).toFixed(1)}" r="${i%54?2.6:5}" class="${s[2]<=d.here+1e-9?'on':''}"/>`).join('')}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" class="me"/></svg>`;
+}
+const nextText=d=>`עוד ${NUMS(km1(ROAD[d.next][2]-d.here))} ק״מ ל${ROAD[d.next][0]} ${kanji(ROAD[d.next][1])}`;
+function roadCard(){
+  const d=roadData();if(!d.n)return '';
+  return card(headline('הדרך לקיוטו','東海道')+`<button type="button" class="go22" data-action="mx-open" data-id="road" aria-label="פתיחת הדרך לקיוטו">${roadLine(d)}</button><div class="split17"><span>${NUMS(km1(d.here))} מתוך ${NUMS(km1(END))} ק״מ</span><span class="mut17">${d.last} תחנות מתוך 53</span></div><p class="next22">${nextText(d)}</p>`,'road22');
+}
+MX.roadView=function(){
+  const d=roadData();if(!d.n)return '<p class="mut17">הדרך מתחילה באימון הראשון.</p>';
+  const wave=i=>32+17*Math.sin(i*.85),row=(i,down)=>{const s=ROAD[i],got=i<=d.last,l=d.reach[d.lap+':'+i],a=wave(i-.5),b=wave(i),c=wave(i+.5),sea=i===SEA,flip=down?' transform="matrix(1 0 0 -1 0 64)"':'',top=i?`<path class="${got?'ink':'far'} ${sea?'sea':''}" d="M${a.toFixed(1)} 0Q${b.toFixed(1)} 14 ${b.toFixed(1)} 32"/>`:'',bot=i<54?`<path class="${i<d.last?'ink':'far'} ${i===SEA-1?'sea':''}" d="M${b.toFixed(1)} 32Q${b.toFixed(1)} 50 ${c.toFixed(1)} 64"/>`:'';
+    return `<li class="${got?'got':''}"><svg viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true"><g${flip}>${top}${bot}</g>${got?`<rect x="${(b-7).toFixed(1)}" y="25" width="14" height="14" rx="2.5" class="on"/>`:`<circle cx="${b.toFixed(1)}" cy="32" r="${i===54?8:5}" class="off"/>`}</svg><div><b>${s[0]} <span lang="ja" class="k17">${s[1]}</span></b>${s[3]?`<small>${s[3]}</small>`:''}</div><span class="km22">${NUMS(km1(s[2]))}<small>${l?dm(l.date):got?'':'ק״מ'}</small></span></li>`;};
+  const ahead=ROAD.map((_,i)=>i).filter(i=>i>d.last),behind=ROAD.map((_,i)=>i).filter(i=>i<=d.last).reverse(),pct=d.here/END*100;
+  return `<div class="hero22" role="img" aria-label="ציור הדרך. ${pct.toFixed(0)} אחוז ממנה מואר"><img src="art-road.webp" alt="" width="1200" height="480"><img src="art-road.webp" alt="" width="1200" height="480" class="lit" style="--at:${Math.max(4,pct).toFixed(1)}%"></div>
+${card(`<div class="h17"><h2>${d.lap?`מסע ${d.lap+1} לקיוטו`:'מאדו לקיוטו'}</h2>${kanji('東海道')}</div>${roadLine(d)}<div class="three17"><div>${NUMS(km1(d.here),'big')}<span>ק״מ מאחור</span></div><div>${NUMS(d.last,'big')}<span>תחנות</span></div><div>${NUMS(km1(d.left),'big')}<span>ק״מ לקיוטו</span></div></div><p class="next22">${nextText(d)}</p><p class="mut17">${etaText(d)}</p>`)}
+${card(`<h2>לפניך</h2><ol class="way22"><li class="me22"><span class="dot22"></span><div><b>אתה כאן</b><small>${d.last?`בין ${ROAD[d.last][0]} ל${ROAD[d.next][0]}`:`יצאת מ${ROAD[0][0]}`}</small></div><span class="km22">${NUMS(km1(d.here))}<small>ק״מ</small></span></li>${ahead.map(i=>row(i)).join('')}</ol>`)}
+${card(`<details class="back22"><summary>מאחוריך: ${d.last} תחנות</summary><ol class="way22">${behind.map(i=>row(i,true)).join('')}</ol></details>`)}
+${card(`<h2>איך מתקדמים</h2><p>ריצה: כל ק״מ הוא ק״מ. כוח: 10 סטי עבודה הם ק״מ. פאדל: חצי שעה היא ק״מ.</p><p class="mut17">נספר כל אימון שהושלם מאז ${d.first?dm(d.first)+'.'+d.first.slice(0,4):'ההתחלה'}. אימון שתמחק יורד גם מהדרך. המרחקים לפי טבלת ההליכה של עיריית קוואגוצ׳י, ומספרי הפונדקים לפי סקר מ־1843.</p>`)}`;
+};
+
+/* ---------- after a workout ---------- */
+const finish22=showFinish;
+showFinish=function(log,records){
+  finish22(log,records);$('#finish-layer').scrollTop=0;const s=$('#finish-layer .finish-symbol');if(s&&log.status==='completed'){s.classList.add('fs22');s.innerHTML=seal(log,still()?'':'press22');s.dataset.log=log.id;}
+  const at=$('#finish-layer .roll20')||$('#finish-layer .won-fx')||$('#finish-layer .finish-actions'),km=stepKm(log);if(!at||!(km>0)||log.status!=='completed')return;
+  const d=roadData(),got=Object.entries(d.reach).filter(([,l])=>l.id===log.id).map(([k])=>ROAD[+k.split(':')[1]]);
+  at.insertAdjacentHTML('beforebegin',`<div class="step22">${got.length?`<p class="got22">הגעת ל${got.at(-1)[0]} ${kanji(got.at(-1)[1])}</p>`:''}<p>${NUMS('+'+km1(km))} ק״מ בדרך לקיוטו</p><small>${nextText(d)}</small></div>`);
+};
+/* Rating it re-inks the seal. */
+MX.inked=l=>{const s=$(`#finish-layer .fs22[data-log="${l.id}"]`);if(s)s.innerHTML=seal(l);};
+
+window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action^="d22-"]');if(!b||b.disabled)return;ev.preventDefault();ev.stopImmediatePropagation();
+  if(b.dataset.action==='d22-page')pageDialog(b.dataset.m);else{const l=logByIdV(b.dataset.id);if(!l)return;closeModal();ui.viewLogId=l.id;ui.builderId=null;setView('workout');}},true);
+Object.assign(window.MX,{seal,sealFamily:family,sealEffort:effortOf,roadData,roadCard,stepKm,ROAD,pageDialog});
 })();
 
 /* ---------- standalone app ---------- */
