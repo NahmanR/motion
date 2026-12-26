@@ -687,3 +687,5 @@ body.noundo20 #undo-bar{display:none!important}.took20{flex-wrap:nowrap}.took20 
 #finish-layer .finish-summary-grid span{font-size:13px!important}.recommendation-actions button{min-height:44px;font-size:14.5px}.recommendation .overline{font-size:13px}
 .row-fx>button:first-child{padding-inline:12px 4px!important;gap:10px!important}.row-fx .x17{padding-inline:0!important;width:44px;min-width:44px}
 .hd17 .k17:before{display:none!important}
+/* One plain run in the system font: on iPhone an isolated number inside the serif title was painted over the word before it. */
+.rank-fx b.xpt28{font-family:inherit;font-size:19px;font-weight:700;letter-spacing:0}
