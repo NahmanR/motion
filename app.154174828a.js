@@ -2720,7 +2720,7 @@ window.visualViewport?.removeEventListener('resize',refreshEntryToolbarV13);
 window.visualViewport?.removeEventListener('scroll',refreshEntryToolbarV13);
 refreshEntryToolbarV13=function(){const focused=document.activeElement;entryTargetV13=focused?.matches?.('#main input[data-set-field]')?focused:null;$('#v13-entry-toolbar')?.remove();document.body.dataset.entryV13='false';document.documentElement.style.removeProperty('--v13-keyboard-gap');};
 const settingsWeightBaseV15=renderSettingsV;
-renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 26.1');};
+renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 26.2');};
 Object.assign(window.FitApp,{render,renderBuilder,renderWorkout,renderSettingsV,renderCompletedLog,manualSummaryV14,manualExerciseCardV14,activeExerciseCard,renderFocusWorkout,previousSetTextV11,setOptionsV11,bulkMemoryDialogV14,keyboardActionV13,sessionMenuDialog,workoutToolsV11,logMetaDialogV,dateCorrectionDialogV15,syncWeightInputsV15,previousPerformanceV15,refreshEntryToolbarV13});
 
 /* New configurations only. Existing plans, logs and custom rest times stay intact. */
@@ -2746,7 +2746,7 @@ configurationFromActual=function(exercise){const config=fromActualRestBaseV151(e
 const validateRestBaseV151=validateAll;
 validateAll=function(data){validateRestBaseV151(data);for(const key of ['defaultCompoundRest','defaultIsolationRest'])if(data.settings[key]!==undefined&&(!Number.isInteger(data.settings[key])||data.settings[key]<1||data.settings[key]>7200))throw Error('זמן מנוחה אינו תקין.');for(const parent of [...data.logs,...data.calendar,...data.templates])for(const ex of parent.exercises||[])if(ex.movementType!==undefined&&!['compound','isolation'].includes(ex.movementType))throw Error('סוג תנועה אינו תקין.');return true;};
 const settingsRestBaseV151=renderSettingsV;
-renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 26.1','MOTION 26.1').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
+renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 26.2','MOTION 26.2').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
 window.addEventListener('submit',event=>{const form=event.target;if(form.id!=='defaults-form'||!form.elements.defaultCompoundRest)return;if(!form.reportValidity())return;const lo=Number(form.elements.defaultRepMin.value),hi=Number(form.elements.defaultRepMax.value);if(lo>hi)return;state.settings.defaultCompoundRest=Number(form.elements.defaultCompoundRest.value);state.settings.defaultIsolationRest=Number(form.elements.defaultIsolationRest.value);},true);
 Object.assign(window.FitApp,{movementClassV151,defaultRestV151,makeExerciseConfig,configurationFromActual,validateAll,renderSettingsV,addSet});
 
@@ -2778,7 +2778,7 @@ renderHome=function(){return homeCategoryBaseV152().replace(/<button\b[^>]*data-
 const progressCategoryBaseV152=renderProgress;
 renderProgress=function(){const html=progressCategoryBaseV152();return ['overview','exercises',undefined].includes(ui.loggerProgressTab)?html.replace('<section class="panel section v14-strength-analysis"',categoryProgressPanelV152()+'<section class="panel section v14-strength-analysis"'):html;};
 const settingsCategoryBaseV152=renderSettingsV;
-renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 26.1','MOTION 26.1');};
+renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 26.2','MOTION 26.2');};
 window.addEventListener('click',event=>{const b=event.target.closest?.('[data-action]');if(!b||!['v152-category','v152-category-point','fullbody-advisor-v9'].includes(b.dataset.action))return;event.preventDefault();event.stopImmediatePropagation();if(b.dataset.action==='fullbody-advisor-v9'){transitionAdvisorDialog();return;}if(b.dataset.action==='v152-category')ui.progressCategoryV152=b.dataset.category;else ui.categoryPointV152=b.dataset.key;render();},true);
 window.addEventListener('change',event=>{const field=event.target;if(!field.closest?.('[data-category-progress]'))return;if(field.name==='categoryMetricV152')ui.categoryMetricV152=field.value;else if(field.name==='categoryPointV152')ui.categoryPointV152=field.value;else return;render();},true);
 window.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.matches?.('[data-action="v152-category-point"]')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}},true);
@@ -3411,13 +3411,13 @@ const LO=6,HI=10,rnd=v=>Math.max(0,Math.round(v*1000)/1000);
 function historyFor(exercise,before,mode){
   const all=exerciseSessionsV131(matchingExerciseHistory(exercise,before).map(r=>({...r,sets:r.sets.filter(comparableSetV13)})).filter(r=>r.sets.length)),same=mode?all.filter(r=>workoutModeV13(r.log)===mode):all;return same.length?same:all;
 }
-function planFor(exercise,ordinal,{before=Infinity,mode=null,date=dateISO()}={}){
+function planFor(exercise,ordinal,{before=Infinity,mode=null,date=dateISO(),rested=false}={}){
   if(exercise.trackingMode==='duration')return null;
   const rows=historyFor(exercise,before,mode);if(!rows.length)return null;
   const info=loadInfoFor(exercise),last=rows[0],prior=last.sets[Math.min(ordinal,last.sets.length-1)],step=stepOf(exercise),at=topOf(exercise),sign=info.mode==='assistance'?-1:1,free=info.mode==='bodyweight'||!(prior.weight>0);
   const out=(kind,w,r,why,note=false)=>({kind,w,r,why,note,prior,last,step,at});
   const rec=latestRecoveryFor(date),block=state.mxDeload&&date>=state.mxDeload.from&&date<=state.mxDeload.until?'שבוע פריקה.':rec&&((rec.recovery??5)<=2||(rec.energy??5)<=2)?'דיווחת על התאוששות נמוכה.':dayDiff(date,last.log.date)>21?'עברו יותר משלושה שבועות.':'';
-  if(block)return out('hold',free?null:prior.weight,prior.reps,`${block} היום לא מעלים.`,true);
+  if(block&&!rested)return out('hold',free?null:prior.weight,prior.reps,`${block} היום לא מעלים.`,true);
   if(free)return out('reps',null,prior.reps+1,`פעם קודמת ${prior.reps}. היום ${prior.reps+1}.`);
   const planned=last.exercise.sets.filter(s=>['work','failure'].includes(setTypeV13(s))),top=raiseRule()==='first'?last.sets[0].reps>=at:planned.length>0&&planned.every(s=>s.done)&&last.sets.every(s=>s.reps>=at);
   const goalOf26=(w,r,kind)=>MX.goalFor?.(exercise,ordinal,w,r,prior.reps,kind,before>=Date.now()-864e5?Infinity:before)??r;
@@ -3434,7 +3434,7 @@ function planFor(exercise,ordinal,{before=Infinity,mode=null,date=dateISO()}={})
 const ordinalOf=(exercise,si)=>exercise.sets.slice(0,si).filter(s=>setTypeV13(s)!=='warmup').length;
 function planSet(log,exercise,si){
   const set=exercise.sets[si];if(setTypeV13(set)==='warmup'){const p=previousSetV11(log,exercise,si);return p?{kind:'warmup',w:p.weight,r:p.reps,prior:p,why:'סט חימום. לא נספר.'}:{kind:'warmup',w:null,r:null,why:'סט חימום. לא נספר.'};}
-  const k=ordinalOf(exercise,si),p=planFor(exercise,k,{before:log.startedAt,mode:workoutModeV13(log),date:log.date}),r0=p?.r;if(p&&['reps','raise'].includes(p.kind)&&p.w>0&&!set.done&&loadInfoFor(exercise).mode!=='assistance')p.r=MX.goalLive?.(log,exercise,k,p.kind==='raise'&&!(set.weight>=p.w-.01)&&workDone(exercise).length?p.prior.weight:p.w,p.r)??p.r;if(p&&p.r!==r0&&p.kind==='reps')p.why=`לפי הסטים של היום: ${p.r}.`;
+  const k=ordinalOf(exercise,si),p=planFor(exercise,k,{before:log.startedAt,mode:workoutModeV13(log),date:log.date}),r0=p?.r;if(p&&['reps','raise','hold'].includes(p.kind)&&p.w>0&&!set.done&&loadInfoFor(exercise).mode!=='assistance')p.r=MX.goalLive?.(log,exercise,k,p.kind==='raise'&&!(set.weight>=p.w-.01)&&workDone(exercise).length?p.prior.weight:p.w,p.r,p.kind)??p.r;if(p&&p.r!==r0&&p.kind==='reps')p.why=`לפי הסטים של היום: ${p.r}.`;
   return p;
 }
 /* What the open set shows. The weight in grey is a proposal (carried from the set just confirmed, else the plan) until it is confirmed or typed.
@@ -3751,7 +3751,7 @@ function renderProfile(){
   const w=MX.wallet(),L=finished();
   return `<header class="date17"><h1>${esc(state.settings.name||'פרופיל')}</h1>${kanji('武')}</header>${card(`<div class="three17"><div>${NUMS(w.level,'big')}<span>רמה</span></div><div>${NUMS(L.length,'big')}<span>אימונים</span></div><div>${NUMS(fmt(w.xp,0),'big')}<span>XP</span></div></div>`)}${card(cloudPanelV12()+'<button type="button" class="link" data-action="safety-backup-center">כל אפשרויות הגיבוי</button>','vault17')}
 ${card(headline('המאמן','師')+`<p class="mut17">מתי להציע להעלות משקל? הסף: 8 חזרות בתרגיל מורכב, 10 בבידוד. אפשר לשנות לכל תרגיל בתפריט שלו באימון.</p><div class="seg17" role="group" aria-label="כלל העלאה">${btn('raise','הסף בכל הסטים',`data-v="all" aria-pressed="${raiseRule()==='all'}"`,raiseRule()==='all'?'on':'')}${btn('raise','הסף בסט הראשון',`data-v="first" aria-pressed="${raiseRule()==='first'}"`,raiseRule()==='first'?'on':'')}</div><button type="button" class="line17" data-action="m17-goals"><span><b>יעד סטים שבועי</b><small>${Object.keys(GROUPS).reduce((n,k)=>n+goal(k),0)} סטים · ${goalOf('strength')} כוח · ${goalOf('run')} ריצה</small></span>${icon('chevron')}</button>`)}${MX.liveSettings()}${bodyWeightCard()}
-${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 26.1</p>'}`;
+${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 26.2</p>'}`;
 }
 installHelpDialog=function(){modal('התקנה באייפון',`<ol class="install-steps section"><li><b>פתח את MOTION ב־Safari</b><span>לא מתוך אפליקציית Claude.</span></li><li><b>שתף ← הוספה למסך הבית</b><span>השאר את ״פתח כיישום אינטרנט״ מופעל ושנה את השם ל־MOTION.</span></li><li><b>פתח מהאייקון והתחבר ל־Claude</b><span>פעם אחת בלבד. הנתונים ייטענו מהגיבוי האונליין.</span></li></ol><div class="hint section">לפתיחה צריך אינטרנט. אם החיבור נופל באמצע אימון, ההזנה נשמרת במכשיר ומגובה כשהוא חוזר.</div>`);};
 
@@ -5104,7 +5104,7 @@ function expect(e,k,w,log=null){
 }
 MX.goalFor=(e,k,w,r,prior,kind,before)=>{if(!['reps','raise'].includes(kind)||before!==Infinity&&state.logs.some(l=>l.status==='completed'&&l.startedAt>=before))return r;const x=expect(e,k,w);if(x===null)return r;const g=lim(Math.round(x+.4),6,10);return kind==='reps'?lim(Math.max(g,Math.min(10,prior)),6,Math.max(6,Math.min(10,prior+2))):g;};
 /* After a set was done today the next goals follow it, not only last time. */
-MX.goalLive=(log,e,k,w,r)=>{if(!k||log.status!=='inprogress')return r;const j=e.sets.filter(s=>setTypeV13(s)!=='warmup'&&s.done&&s.weight>0&&s.reps>0).length;if(!j)return r;const x=expect(e,Math.min(j,k),w,log);if(x===null)return r;const g=lim(Math.round(x+.4),6,10);return j<k?Math.min(r,g):g;};
+MX.goalLive=(log,e,k,w,r,kind)=>{if(!k||log.status!=='inprogress')return r;const j=e.sets.filter(s=>setTypeV13(s)!=='warmup'&&s.done&&s.weight>0&&s.reps>0).length;if(!j)return r;const x=expect(e,Math.min(j,k),w,log);if(x===null)return r;const g=lim(Math.round(x+.4),6,10);return j<k||kind==='hold'?Math.min(r,g):g;};
 function accuracy(){
   const m=memory();if(m.acc)return m.acc;const out=[];for(const d of [...new Set(m.rows.map(r=>r.date))]){const L=learn(m.rows.filter(r=>r.date<d),'f');if(!L)continue;for(const r of m.rows)if(r.date===d&&r.i>=3)out.push({r,p:L.say(r)});}
   const near=f=>out.filter(x=>Math.abs(f(x)-x.r.y)<=1.0001).length;return m.acc=out.length<30?null:{n:out.length,out,mae:mean(out.map(x=>Math.abs(Math.round(x.p)-x.r.y))),old:mean(out.map(x=>Math.abs(x.r.goal-x.r.y))),near:near(x=>Math.round(x.p)),nearOld:near(x=>x.r.goal)};
@@ -5175,7 +5175,9 @@ function diagnose(key){
   const O=options(e),o=O[0],same=S.length;C.push({k:'stale',p:Math.min(.55,.14+since*.05+(same>=12?.08:0)+(tried('rest',ek).length?.12:0)),t:'השריר התרגל לתרגיל',s:`${since} אימונים בלי שיא, ${same} בסך הכול`,fix:o?{kind:'swap',o,label:`${o.name} ל־4 שבועות`}:null});
   C.sort((a,b)=>b.p-a.p);const top=C[0],second=C[1]?.p||0,act=C.find(c=>c.fix);return {x,e,ek,since,best:S[b],last,causes:C,top,act,sure:top.p>=.6&&top.p-second>=.12?'גבוה':top.p>=.45?'בינוני':'נמוך'};
 }
-const stuck=()=>{const m=memory(),k=m.sig+dateISO()+JSON.stringify([state.settings.mxLab,state.settings.mxRest,care()]);if(m.stk?.k===k)return m.stk.v;const v=[...m.by.values()].filter(x=>x.S.length>=5&&dayDiff(dateISO(),x.S.at(-1).date)<=21).map(x=>diagnose(x.key)).filter(d=>d&&d.since>=4&&!MX.raiseList(true).some(r=>r.key===d.ek)).map(d=>({...d,trying:open(d.ek)})).sort((a,b)=>b.since-a.since);m.stk={k,v};return v;};
+/* Ready for more weight is the opposite of stuck, also on a day when a low recovery holds the raise back. */
+const ready=d=>MX.planFor(d.e,0,{rested:true})?.kind==='raise'||state.settings.mxNext?.[d.ek]?.w>0&&state.settings.mxNext[d.ek].basis===d.last.id;
+const stuck=()=>{const m=memory(),k=m.sig+dateISO()+JSON.stringify([state.settings.mxLab,state.settings.mxRest,state.settings.mxNext,state.settings.mxTop,state.settings.mxRaise,care()]);if(m.stk?.k===k)return m.stk.v;const v=[...m.by.values()].filter(x=>x.S.length>=5&&dayDiff(dateISO(),x.S.at(-1).date)<=21).map(x=>diagnose(x.key)).filter(d=>d&&d.since>=4&&!ready(d)).map(d=>({...d,trying:open(d.ek)})).sort((a,b)=>b.since-a.since);m.stk={k,v};return v;};
 
 /* ---------- it tries, and then it checks ---------- */
 /* A longer rest that was approved before this version is followed up from now on. */
@@ -5214,7 +5216,7 @@ MX.liveCoach=(log,e,ei)=>{
   if(!known){const full=x.reps+(x.rir??2),w=x.weight*(1+full/30)/(1+10/30),to=Math.round(w/st)*st;if(x.rir!==null&&x.rir!==undefined&&Math.abs(to-x.weight)>=st-.01&&(x.rir>=4||x.reps<6))return line(to>x.weight?'קל מדי בשבילך. אפשר לעלות.':'כבד להתחלה. עדיף לרדת.',Math.max(st,to));return '';}
   const was=known.S.length>=3?(()=>{const m=makeRow(known.key,known.S.at(-1),{date:log.date,sets:D.slice(0,k-1).map(s=>({w:s.weight,r:s.reps,rir:s.rir??null})),pos:0},k-1,known.S.length,x.weight),M=k>1?model('g'):model('f');return M?M.say(m):null;})():null;if(was===null)return '';
   const d=x.reps-was,go=expect(e,k,x.weight,log);if(d<=-1.6){const down=go!==null&&go<5.6?Math.max(st,x.weight-st):0;return line(`${x.reps} חזרות, ציפיתי ל־${Math.round(was)}. ${down?'היום עדיף לרדת מדרגה.':'היעד הבא הותאם.'}`,down);}
-  if(d>=1.6&&(x.rir??2)>=2)return line(`${x.reps} חזרות, ציפיתי ל־${Math.round(was)}. יום חזק, היעד עלה.`,0);return '';
+  if(d>=1.6&&(x.rir??2)>=2&&MX.planFor(e,k)?.kind!=='hold')return line(`${x.reps} חזרות, ציפיתי ל־${Math.round(was)}. יום חזק, היעד עלה.`,0);return '';
 };
 
 /* ---------- why it did not happen ---------- */
