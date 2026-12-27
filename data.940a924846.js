@@ -5,7 +5,8 @@
 const KEY='nahman-fit-v1',MARK='motion-mark',DB='motion-data',TAB=Math.random().toString(36).slice(2),next=(document.currentScript?.dataset.next||'').split(' ').filter(Boolean);
 let ls=null;try{ls=window.localStorage;ls.setItem('mx-probe','1');ls.removeItem('mx-probe');}catch{ls=null;}
 const mem=new Map(),cache=new Map(),dirty=new Map(),wait=ms=>new Promise(r=>setTimeout(r,ms));
-const big=k=>k.startsWith(KEY+'-')&&!k.endsWith('-probe');
+/* The receipt of the last online backup is needed at the very start, so it stays in the small store. */
+const RECEIPT=KEY+'-vault-receipt-v12',big=k=>k.startsWith(KEY+'-')&&!k.endsWith('-probe')&&k!==RECEIPT;let loadedNow;const loaded=new Promise(r=>{loadedNow=r;});
 const read=k=>{try{return ls?ls.getItem(k):null;}catch{return null;}},parse=t=>{try{return JSON.parse(t);}catch{return null;}},rev=t=>parse(t)?.revision||0;
 const sig=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)+'.'+s.length;};
 const within=(p,ms)=>Promise.race([p,wait(ms).then(()=>{throw Error('timeout');})]);
@@ -56,6 +57,9 @@ const openAll=async tries=>{for(let i=0;i<tries;i++)try{if(!window.indexedDB)ret
 /* Older safety copies live in the large store only; each leaves the small one after it was read back. */
 function settleCopies(all){
   for(const x of all||[])if(big(x.k)&&!cache.has(x.k))cache.set(x.k,x.v);
+  MXData.changes=(all||[]).find(x=>x.k===KEY+'-changes-v10')?.v||null;
+  /* Up to 31.0 the receipt was in the large store. */
+  const old=(all||[]).find(x=>x.k===RECEIPT);if(old&&ls){try{if(ls.getItem(RECEIPT)===null)ls.setItem(RECEIPT,old.v);dirty.set(RECEIPT,{k:RECEIPT,gone:true});}catch{}}
   if(can&&ls)for(let i=ls.length-1;i>=0;i--){const k=ls.key(i);if(k&&big(k)){const v=ls.getItem(k);cache.set(k,v);put(k,v);}}
 }
 /* The last picture of the first screen, until the app is ready. Only if nothing was saved since, and only today's and this version's. */
@@ -78,8 +82,8 @@ async function hydrate(){
   /* The usual case: the small store is known to hold the last write, so the app starts at once and the large store follows. */
   if(raw!==null&&(!mark||known&&mark.seq===mark.ls)){
     cache.set(KEY,raw);seq=mark?.seq||0;if(!mark){seq=1;mark={seq,ls:1,sig:sig(raw),tab:TAB};note();}
-    (async()=>{for(let round=0;!can&&round<6;round++){const all=await openAll(2);if(!all){await wait(3000*(round+1));continue;}
-      const rec=all.find(x=>x.k===KEY);stored=rec?.seq||0;if(rec&&rec.seq>seq)seq=rec.seq+1;settleCopies(all);if(!rec||rec.v!==cache.get(KEY))put(KEY,cache.get(KEY));flush();}})();
+    (async()=>{for(let round=0;!can&&round<6;round++){const all=await openAll(2);if(!all){loadedNow();await wait(3000*(round+1));continue;}
+      const rec=all.find(x=>x.k===KEY);stored=rec?.seq||0;if(rec&&rec.seq>seq)seq=rec.seq+1;settleCopies(all);if(!rec||rec.v!==cache.get(KEY))put(KEY,cache.get(KEY));loadedNow();flush();}})();
     return;
   }
   const all=await openAll(3),rec=all?.find(x=>x.k===KEY);
@@ -94,9 +98,9 @@ async function hydrate(){
     if(ls&&!mark?.full){try{if(pick!==raw)ls.setItem(KEY,pick);mark={seq,ls:seq,sig:sig(pick),tab:TAB};}catch{ls.removeItem(KEY);mark={seq,ls:0,sig:'',tab:TAB,full:true};}note();}
     else if(mark){mark={...mark,seq,tab:TAB};note();}
     if(can)dirty.set(KEY,{k:KEY,v:pick,seq});}
-  settleCopies(all);flush();
+  settleCopies(all);loadedNow();flush();
 }
-window.MXData={store,onfail:null,failed:false,lost:false,async info(){
+window.MXData={store,loaded,onfail:null,failed:false,lost:false,async info(){
   try{const r=can?await use('readonly',s=>s.get(KEY)):null;verified=!!r&&r.v===cache.get(KEY);}catch{verified=false;}
   let e=null;try{e=await navigator.storage?.estimate?.();}catch{}
   return {size:(cache.get(KEY)||'').length,large:verified,small:read(KEY)!==null&&read(KEY)===cache.get(KEY),full:!!mark?.full,usage:e?.usage||null,quota:e?.quota||null};
