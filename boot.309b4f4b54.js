@@ -1,6 +1,15 @@
 /* Installs new versions by itself. Kept apart from the app, so a faulty version can still be replaced by the next one. */
 (()=>{
-const VERSION='ac37021d41',LABEL='28.1';window.MOTION_VERSION=LABEL+' · '+VERSION;
+const VERSION='1cbb54dd96',LABEL='28.2';window.MOTION_VERSION=LABEL+' · '+VERSION;
+/* Opened in the middle of a rest: the clock is on the screen at once, and the app fills in the rest around it. */
+try{const r=JSON.parse(localStorage.getItem('motion-rest')||'null'),left=()=>r.e?Math.max(0,r.e-Date.now()):r.l;
+  if(r?.o&&left()>0&&left()<=7200000){
+    const el=document.createElement('section'),face=()=>{const s=Math.floor(left()/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x;};
+    el.id='rest20';el.innerHTML='<div class="ink23" aria-hidden="true"></div><header style="min-height:44px"></header><h1>מנוחה</h1><span class="k17" lang="ja" aria-hidden="true">休</span><b class="time20 huge23"></b>';
+    const c=el.querySelector('b'),draw=()=>{c.textContent=face();el.querySelector('.ink23')?.style.setProperty('--p',Math.min(1,left()/r.t).toFixed(4));};draw();document.documentElement.append(el);
+    const t=setInterval(()=>{if(!c.isConnected)return clearInterval(t);if(left()>0)draw();else if(!window.MX){el.remove();clearInterval(t);}},250);
+    setTimeout(()=>{if(!window.MX)el.remove();},8000);
+  }}catch{}
 if(!('serviceWorker'in navigator)||location.protocol!=='https:')return;
 const sw=navigator.serviceWorker,started=Date.now();let shownAt=started,waiting=false,reg=null,had=!!sw.controller,reloading=false;
 /* Reload only when nothing can be interrupted: just after opening or coming back, and never while a workout is open.

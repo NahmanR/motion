@@ -2720,7 +2720,7 @@ window.visualViewport?.removeEventListener('resize',refreshEntryToolbarV13);
 window.visualViewport?.removeEventListener('scroll',refreshEntryToolbarV13);
 refreshEntryToolbarV13=function(){const focused=document.activeElement;entryTargetV13=focused?.matches?.('#main input[data-set-field]')?focused:null;$('#v13-entry-toolbar')?.remove();document.body.dataset.entryV13='false';document.documentElement.style.removeProperty('--v13-keyboard-gap');};
 const settingsWeightBaseV15=renderSettingsV;
-renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 28.1');};
+renderSettingsV=function(){return settingsWeightBaseV15().replaceAll('MOTION 14.1','MOTION 28.2');};
 Object.assign(window.FitApp,{render,renderBuilder,renderWorkout,renderSettingsV,renderCompletedLog,manualSummaryV14,manualExerciseCardV14,activeExerciseCard,renderFocusWorkout,previousSetTextV11,setOptionsV11,bulkMemoryDialogV14,keyboardActionV13,sessionMenuDialog,workoutToolsV11,logMetaDialogV,dateCorrectionDialogV15,syncWeightInputsV15,previousPerformanceV15,refreshEntryToolbarV13});
 
 /* New configurations only. Existing plans, logs and custom rest times stay intact. */
@@ -2746,7 +2746,7 @@ configurationFromActual=function(exercise){const config=fromActualRestBaseV151(e
 const validateRestBaseV151=validateAll;
 validateAll=function(data){validateRestBaseV151(data);for(const key of ['defaultCompoundRest','defaultIsolationRest'])if(data.settings[key]!==undefined&&(!Number.isInteger(data.settings[key])||data.settings[key]<1||data.settings[key]>7200))throw Error('זמן מנוחה אינו תקין.');for(const parent of [...data.logs,...data.calendar,...data.templates])for(const ex of parent.exercises||[])if(ex.movementType!==undefined&&!['compound','isolation'].includes(ex.movementType))throw Error('סוג תנועה אינו תקין.');return true;};
 const settingsRestBaseV151=renderSettingsV;
-renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 28.1','MOTION 28.1').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
+renderSettingsV=function(){return settingsRestBaseV151().replaceAll('MOTION 28.2','MOTION 28.2').replace('השלמת סט יכולה למלא את השורה הבאה באותם ערכים. שום סט אינו מסומן כהושלם אוטומטית.','השלמת סט מעבירה רק את המשקל לשדה ריק בסט הבא. חזרות ו־RIR נשארים להזנה נפרדת.').replace('<b>העתקה לסט הבא</b><small>משקל, חזרות ו־RIR</small>','<b>העברת משקל לסט הבא</b><small>המשקל בלבד · ניתן לעריכה</small>').replace(numberFieldV('מנוחה · שניות','defaultRest',state.settings.defaultRest,1,7200,'1','required'),`<input type="hidden" name="defaultRest" value="${state.settings.defaultRest}">${numberFieldV('רב־מפרקי · מנוחה בשניות','defaultCompoundRest',state.settings.defaultCompoundRest??150,1,7200,'1','required')}${numberFieldV('חד־מפרקי · מנוחה בשניות','defaultIsolationRest',state.settings.defaultIsolationRest??90,1,7200,'1','required')}<p class="tiny muted">ברירות המחדל חלות על תרגילים חדשים. זמני מנוחה שכבר נשמרו נשארים ללא שינוי. תרגיל שלא סווג מקבל את המנוחה הקצרה; אפשר לערוך את המנוחה בפרטי התרגיל.</p>`);};
 window.addEventListener('submit',event=>{const form=event.target;if(form.id!=='defaults-form'||!form.elements.defaultCompoundRest)return;if(!form.reportValidity())return;const lo=Number(form.elements.defaultRepMin.value),hi=Number(form.elements.defaultRepMax.value);if(lo>hi)return;state.settings.defaultCompoundRest=Number(form.elements.defaultCompoundRest.value);state.settings.defaultIsolationRest=Number(form.elements.defaultIsolationRest.value);},true);
 Object.assign(window.FitApp,{movementClassV151,defaultRestV151,makeExerciseConfig,configurationFromActual,validateAll,renderSettingsV,addSet});
 
@@ -2778,7 +2778,7 @@ renderHome=function(){return homeCategoryBaseV152().replace(/<button\b[^>]*data-
 const progressCategoryBaseV152=renderProgress;
 renderProgress=function(){const html=progressCategoryBaseV152();return ['overview','exercises',undefined].includes(ui.loggerProgressTab)?html.replace('<section class="panel section v14-strength-analysis"',categoryProgressPanelV152()+'<section class="panel section v14-strength-analysis"'):html;};
 const settingsCategoryBaseV152=renderSettingsV;
-renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 28.1','MOTION 28.1');};
+renderSettingsV=function(){return settingsCategoryBaseV152().replaceAll('MOTION 28.2','MOTION 28.2');};
 window.addEventListener('click',event=>{const b=event.target.closest?.('[data-action]');if(!b||!['v152-category','v152-category-point','fullbody-advisor-v9'].includes(b.dataset.action))return;event.preventDefault();event.stopImmediatePropagation();if(b.dataset.action==='fullbody-advisor-v9'){transitionAdvisorDialog();return;}if(b.dataset.action==='v152-category')ui.progressCategoryV152=b.dataset.category;else ui.categoryPointV152=b.dataset.key;render();},true);
 window.addEventListener('change',event=>{const field=event.target;if(!field.closest?.('[data-category-progress]'))return;if(field.name==='categoryMetricV152')ui.categoryMetricV152=field.value;else if(field.name==='categoryPointV152')ui.categoryPointV152=field.value;else return;render();},true);
 window.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.matches?.('[data-action="v152-category-point"]')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}},true);
@@ -3758,7 +3758,7 @@ function renderProfile(){
   const w=MX.wallet(),L=finished();
   return `<header class="date17"><h1>${esc(state.settings.name||'פרופיל')}</h1>${kanji('武')}</header>${card(`<div class="three17"><div>${NUMS(w.level,'big')}<span>רמה</span></div><div>${NUMS(L.length,'big')}<span>אימונים</span></div><div>${NUMS(fmt(w.xp,0),'big')}<span>XP</span></div></div>`)}${card(cloudPanelV12()+'<button type="button" class="link" data-action="safety-backup-center">כל אפשרויות הגיבוי</button>','vault17')}
 ${card(headline('המאמן','師')+`<p class="mut17">מתי להציע להעלות משקל? הסף: 8 חזרות בתרגיל מורכב, 10 בבידוד. אפשר לשנות לכל תרגיל בתפריט שלו באימון.</p><div class="seg17" role="group" aria-label="כלל העלאה">${btn('raise','הסף בכל הסטים',`data-v="all" aria-pressed="${raiseRule()==='all'}"`,raiseRule()==='all'?'on':'')}${btn('raise','הסף בסט הראשון',`data-v="first" aria-pressed="${raiseRule()==='first'}"`,raiseRule()==='first'?'on':'')}</div><button type="button" class="line17" data-action="m17-goals"><span><b>יעד סטים שבועי</b><small>${Object.keys(GROUPS).reduce((n,k)=>n+goal(k),0)} סטים · ${goalOf('strength')} כוח · ${goalOf('run')} ריצה</small></span>${icon('chevron')}</button>`)}${MX.liveSettings()}${bodyWeightCard()}
-${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 28.1</p>'}`;
+${card(`<button type="button" class="line17" data-action="m17-settings"><span><b>הגדרות</b><small>מנוחות, יחידות, צלילים, נתונים</small></span>${icon('chevron')}</button><button type="button" class="line17" data-tab="library"><span><b>ספריית תרגילים</b><small>${fullExerciseBank().length.toLocaleString('he-IL')} תרגילים ווריאציות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="recovery"><span><b>התאוששות</b><small>שינה, אנרגיה ועייפות</small></span>${icon('chevron')}</button><button type="button" class="line17" data-action="install-help"><span><b>התקנה באייפון</b><small>אייקון במסך הבית</small></span>${icon('chevron')}</button>`)}${window.MOTION_VERSION?`<button type="button" class="link ver17" data-action="mxp-update">MOTION ${esc(window.MOTION_VERSION)} · מתעדכנת אוטומטית</button>`:'<p class="tiny17">MOTION 28.2</p>'}`;
 }
 installHelpDialog=function(){modal('התקנה באייפון',`<ol class="install-steps section"><li><b>פתח את MOTION ב־Safari</b><span>לא מתוך אפליקציית Claude.</span></li><li><b>שתף ← הוספה למסך הבית</b><span>השאר את ״פתח כיישום אינטרנט״ מופעל ושנה את השם ל־MOTION.</span></li><li><b>פתח מהאייקון והתחבר ל־Claude</b><span>פעם אחת בלבד. הנתונים ייטענו מהגיבוי האונליין.</span></li></ol><div class="hint section">לפתיחה צריך אינטרנט. אם החיבור נופל באמצע אימון, ההזנה נשמרת במכשיר ומגובה כשהוא חוזר.</div>`);};
 
@@ -4505,7 +4505,12 @@ function duelScore(log){let won=0,n=0;for(const e of log.exercises||[]){if(e.ski
 /* ---------- the rest screen ---------- */
 const liveNow=()=>{const l=activeLog();return l?.status==='inprogress'&&l.snapshot.type==='strength'&&!isManualLogV14(l)?l:null;};
 const full=()=>state.settings.mxRestFull!==false;
-let restOpen=false;const layer=document.createElement('section');layer.id='rest20';layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','מנוחה');document.body.append(layer);
+/* A small note next to the data: when the rest ends and whether its screen is open. boot.js draws the clock from it before the app itself has loaded. */
+const REST='motion-rest';let noted='';try{noted=localStorage.getItem(REST)||'';}catch{}
+let restOpen=false;try{restOpen=!!JSON.parse(noted||'{}').o;}catch{}
+function noteRest(){const t=state.timers.rest,v=t&&!t.finished&&liveNow()?JSON.stringify({e:t.running?t.endAt:0,l:t.running?0:t.remainingMs,t:t.totalMs||1,o:restOpen}):'';if(v===noted)return;noted=v;try{v?localStorage.setItem(REST,v):localStorage.removeItem(REST);}catch{}}
+/* The same element boot.js may have drawn already, so nothing jumps when the app takes over. */
+const early=document.getElementById('rest20'),layer=early||document.createElement('section');layer.id='rest20';if(!early)layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','מנוחה');document.body.append(layer);
 const leftOf=t=>t.running?Math.max(0,t.endAt-Date.now()):t.remainingMs;
 /* Several sets typed in one after the other mean the person is catching up, not resting: the small timer is enough. */
 function catchingUp(log){const at=log.exercises.flatMap(e=>e.sets.filter(s=>s.done&&s.mxAt).map(s=>s.mxAt)).sort((a,b)=>b-a);return at.length>1&&at[0]-at[1]<40000;}
@@ -4516,12 +4521,18 @@ function nextLine(log){
 }
 /* Read from the floor: no leading zero, so the digits can be larger. */
 const far=ms=>clock(ms).replace(/^0(?=\d:)/,'');
+/* The rest is over: straight to the set. The sound and the message are given by the timer itself. */
+function goSet(){state.timers.rest=null;restOpen=false;save();renderTimers();paintRest();if(ui.tab!=='workout'||ui.viewLogId)MX.goWorkout();
+  const row=document.querySelector('[data-m17-open]');if(!row)return;row.scrollIntoView({block:'nearest'});
+  /* The name and the weight above the row too, when the whole of it fits. */
+  const box=row.closest('section,article')?.getBoundingClientRect(),top=($('.live17')?.getBoundingClientRect().bottom||0)+8;if(box&&box.top<top&&row.getBoundingClientRect().bottom+top-box.top<=innerHeight-24)scrollBy(0,box.top-top);}
 function paintRest(){
+  if(restOpen&&state.timers.rest?.finished&&!state.timers.interval&&liveNow())return goSet();noteRest();
   const t=state.timers.rest,log=liveNow(),show=restOpen&&!!t&&!!log&&!state.timers.interval;if(!show){if(!layer.hidden){layer.hidden=true;layer.innerHTML='';document.body.classList.remove('resting20');}if(!t)restOpen=false;return;}
-  const was=layer.hidden,focus=!was&&layer.contains(document.activeElement)?document.activeElement.dataset.action+(document.activeElement.dataset.v||''):null,end=!!t.finished,total=t.totalMs||1,p=clamp(leftOf(t)/total,0,1);
-  layer.className=end?'end':'';layer.innerHTML=`<div class="ink23" id="ink23" aria-hidden="true" style="--p:${end?0:p.toFixed(4)}"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 40V22C28 8 46 30 78 20S124 4 156 17s52 14 84 3 50-9 78 4 48 8 82-6V40z"/></svg></div><header>${b20('rest-min',icon('down')+' צמצום','','link')}${b20('rest-sound',state.settings.sound?'צליל פועל':'צליל כבוי',`aria-pressed="${!!state.settings.sound}"`,'link')}</header><h1>${end?'זמן לסט הבא':'מנוחה'}</h1>${kanji(end?'始':'休')}
-<b class="time20 huge23" id="rest20-time" role="timer">${far(leftOf(t))}</b><div class="clock20">${b20('rest-by',NUMS('−15'),'data-v="-15" aria-label="פחות 15 שניות"'+(end?' disabled':''),'pm19')}<span class="of23">מתוך ${clock(total)}</span>${b20('rest-by',NUMS('+15'),'data-v="15" aria-label="עוד 15 שניות"','pm19')}</div>
-${nextLine(log)}<footer>${b20('rest-go',end?'לסט הבא':'דילוג על המנוחה','','cream')}${end?'':b20('rest-pause',t.running?'השהיה':'המשך','','link')}${full()&&!end?b20('rest-never','לא לפתוח את המסך הזה לבד','','link tiny20'):''}</footer><p class="sr17" role="status">${end?'המנוחה הסתיימה':''}</p>`;
+  const was=layer.hidden,focus=!was&&layer.contains(document.activeElement)?document.activeElement.dataset.action+(document.activeElement.dataset.v||''):null,total=t.totalMs||1,p=clamp(leftOf(t)/total,0,1);
+  layer.className='';layer.innerHTML=`<div class="ink23" id="ink23" aria-hidden="true" style="--p:${p.toFixed(4)}"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 40V22C28 8 46 30 78 20S124 4 156 17s52 14 84 3 50-9 78 4 48 8 82-6V40z"/></svg></div><header>${b20('rest-min',icon('down')+' צמצום','','link')}${b20('rest-sound',state.settings.sound?'צליל פועל':'צליל כבוי',`aria-pressed="${!!state.settings.sound}"`,'link')}</header><h1>מנוחה</h1>${kanji('休')}
+<b class="time20 huge23" id="rest20-time" role="timer">${far(leftOf(t))}</b><div class="clock20">${b20('rest-by',NUMS('−15'),'data-v="-15" aria-label="פחות 15 שניות"','pm19')}<span class="of23">מתוך ${clock(total)}</span>${b20('rest-by',NUMS('+15'),'data-v="15" aria-label="עוד 15 שניות"','pm19')}</div>
+${nextLine(log)}<footer>${b20('rest-go','דילוג על המנוחה','','cream')}${b20('rest-pause',t.running?'השהיה':'המשך','','link')}${full()?b20('rest-never','לא לפתוח את המסך הזה לבד','','link tiny20'):''}</footer>`;
   layer.hidden=false;document.body.classList.add('resting20');
   if(was)layer.querySelector('.cream').focus({preventScroll:true});else if(focus)[...layer.querySelectorAll('button')].find(b=>b.dataset.action+(b.dataset.v||'')===focus)?.focus({preventScroll:true});
 }
@@ -4539,8 +4550,10 @@ renderTimers=function(){
   timers20();const t=state.timers.rest,dock=$('#timer-dock');dock.classList.toggle('over20',!!t?.finished&&!state.timers.interval);
   const plus=dock.querySelector('.plus17');if(plus){plus.dataset.action='d20-rest-by';plus.dataset.v='15';plus.innerHTML=NUMS('+15');plus.setAttribute('aria-label','עוד 15 שניות');}
   const copy=dock.querySelector('.timer-copy');if(copy&&t&&!state.timers.interval&&liveNow()){copy.dataset.action='d20-rest-open';copy.setAttribute('aria-label','פתיחת מסך המנוחה');}
-  if(!layer.hidden||restOpen)paintRest();
+  if(!layer.hidden||restOpen)paintRest();else noteRest();
 };
+/* After the first picture of the app: a rest that ended meanwhile opens the set, one that still runs keeps its screen. */
+setTimeout(()=>{tickTimers();renderTimers();paintRest();},0);
 function restBy(sec){const t=state.timers.rest;if(!t)return;
   if(t.finished){if(sec>0){t.finished=false;t.running=true;t.endAt=Date.now()+sec*1000;t.remainingMs=sec*1000;t.totalMs=sec*1000;}else return;}
   else{const left=Math.max(1,leftOf(t)+sec*1000);t.remainingMs=left;if(t.running)t.endAt=Date.now()+left;t.totalMs=Math.max(left,(t.totalMs||left)+sec*1000);}
@@ -4621,7 +4634,7 @@ window.addEventListener('click',ev=>{
   else if(a==='rest-min'){restOpen=false;paintRest();}
   else if(a==='rest-by')restBy(+d.v);
   else if(a==='rest-pause'){toggleTimer('rest');save();renderTimers();}
-  else if(a==='rest-go'){state.timers.rest=null;restOpen=false;safeSave();renderTimers();paintRest();if(ui.tab!=='workout')MX.goWorkout();document.querySelector('[data-m17-open]')?.scrollIntoView({block:'nearest'});}
+  else if(a==='rest-go')goSet();
   else if(a==='rest-never'){state.settings.mxRestFull=false;restOpen=false;safeSave();paintRest();toast('המסך לא ייפתח לבד. אפשר להחזיר בפרופיל');}
   else if(a==='rest-sound'){state.settings.sound=!state.settings.sound;if(state.settings.sound)enableAudio();safeSave();paintRest();}
   else if(a==='switch'){const now=['sound','mxWarm'].includes(d.k)?!!state.settings[d.k]:state.settings[d.k]!==false;state.settings[d.k]=!now;if(d.k==='sound'&&!now)enableAudio();safeSave();render();keepAwake();}
@@ -5310,12 +5323,17 @@ const bar=$('#topbar'),seal=bar?.querySelector('.avatar-btn');if(!bar||!seal)ret
 /* Adding up every point takes a while, so it is done only after the workouts changed. */
 const sig=()=>{let n=0,t=0;for(const l of state.logs)if(l.status==='completed'){n++;t+=(l.updatedAt||0)%1e7+(l.completedAt||0)%1e7+(l.run?.km||0)*100;for(const e of l.exercises||[])for(const x of e.sets)if(x.done)t+=1+(x.weight||0)+(x.reps||0)*3;}return n+'|'+t;};
 const b=document.createElement('button');b.type='button';b.className='lvl26';b.dataset.action='mx-open';b.dataset.id='rewards';b.hidden=true;bar.insertBefore(b,seal);
+/* What was shown last, with the workouts it was counted from: the next opening does not count again. */
+const KEPT='motion-level',ver=window.MOTION_VERSION||'';let kept=null;try{kept=JSON.parse(localStorage.getItem(KEPT)||'null');}catch{}
+function keep(){try{localStorage.setItem(KEPT,JSON.stringify({ver,k:seen,last,html:b.innerHTML,aria:b.getAttribute('aria-label')}));}catch{}}
 function paint(){
-  const k=sig();if(k===seen)return;seen=k;const v=MX.wallet();b.hidden=!v.logs.length;if(b.hidden){last='';return;}const [,name,kan]=MX.rankOf(v.level),p=clamp((v.xp-v.floor)/(v.next-v.floor),0,1),key=v.level+'|'+p.toFixed(3);if(key===last)return;
+  const k=sig();if(k===seen)return;
+  if(kept&&!seen&&kept.ver===ver&&kept.k===k&&kept.last){seen=k;last=kept.last;b.innerHTML=kept.html;b.setAttribute('aria-label',kept.aria);b.hidden=false;return;}
+  seen=k;const v=MX.wallet();b.hidden=!v.logs.length;if(b.hidden){last='';return;}const [,name,kan]=MX.rankOf(v.level),p=clamp((v.xp-v.floor)/(v.next-v.floor),0,1),key=v.level+'|'+p.toFixed(3);if(key===last)return;
   const up=last&&v.level>+last.split('|')[0];last=key;b.setAttribute('aria-label',`רמה ${v.level}, ${name}. עוד ${fmt(v.next-v.xp,0)} XP לרמה ${v.level+1}. פתיחת התגמולים`);
   if(!b.firstChild)b.innerHTML='<span class="ring26"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5"/><circle class="on" cx="20" cy="20" r="17.5" pathLength="100"/></svg><b lang="ja" aria-hidden="true"></b></span><span class="txt26"><b></b><small></small></span>';
   b.querySelector('.on').style.strokeDashoffset=100-p*100;b.querySelector('.ring26 b').textContent=kan[0];b.querySelector('.txt26 b').textContent=name;b.querySelector('.txt26 small').textContent=`רמה ${v.level}`;
-  b.classList.toggle('up',!!up);
+  b.classList.toggle('up',!!up);keep();
 }
 const base=render;render=function(){const out=base();paint();return out;};paint();
 MX.paintLevel=paint;
@@ -5354,6 +5372,8 @@ Object.assign(window.MX,{breakNow});
 })();
 /* MOTION 27: the exercise bank was rebuilt for every name on the screen. It changes only when the person's own exercises do. */
 (()=>{
+/* Each English name was cleaned twice while the bank was built, on every start. */
+const clean=englishKeyV11,names=new Map();englishKeyV11=t=>{let v=names.get(t);if(v===undefined)names.set(t,v=clean(t));return v;};
 const build=fullExerciseBank;let key=null,list=[],map=new Map();
 const now=()=>{let k='';for(const e of state.catalog)k+=JSON.stringify(e);if(k!==key){list=build();map=new Map(list.map(e=>[e.id,e]));key=k;}};
 fullExerciseBank=function(){now();return list.slice();};fullBankExercise=function(id){now();return map.get(id)||null;};MX.freshBank=build;
