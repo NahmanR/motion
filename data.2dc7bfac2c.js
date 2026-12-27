@@ -60,11 +60,17 @@ function settleCopies(all){
 }
 /* The last picture of the first screen, until the app is ready. Only if nothing was saved since, and only today's and this version's. */
 function picture(){
-  try{const raw=ls?.getItem('motion-first'),ok=ls?.getItem('motion-first-ok'),m=parse(read(MARK));if(!raw||!m||String(m.seq)!==ok)return;const p=parse(raw),n=new Date(),day=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
-    if(!p||p.v!==document.documentElement.dataset.version||p.d!==day)return;
+  try{const raw=ls?.getItem('motion-first'),ok=ls?.getItem('motion-first-ok'),m=parse(read(MARK));const p=raw?parse(raw):null,n=new Date(),day=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+    const good=!!p&&!!m&&String(m.seq)===ok;
+    if(!good||p.v!==document.documentElement.dataset.version||p.d!==day){
+      /* Another day, another version or a later change: today's date and the next workout only, until the rest is worked out. An open workout starts on its own screen. */
+      if(!raw||p?.main?.includes('live17'))return;const at=(good?p.next||[]:[]).find(x=>x.d>=day),esc=t=>String(t).replace(/[&<>"]/g,''),tom=new Date(n);tom.setDate(n.getDate()+1);const tday=tom.getFullYear()+'-'+String(tom.getMonth()+1).padStart(2,'0')+'-'+String(tom.getDate()).padStart(2,'0');
+      document.getElementById('main').innerHTML='<div class="screen wait30"><div class="art19 home" aria-hidden="true"></div><header class="date17"><h1>'+n.toLocaleDateString('he-IL',{weekday:'long'})+'</h1><p>'+n.toLocaleDateString('he-IL',{day:'numeric',month:'long'})+'</p></header><section class="c17 hero17"><div class="hd17"><span>'+(at?at.d===day?'היום':at.d===tday?'מחר':'האימון הבא':'&nbsp;')+'</span></div><h1>'+(at?esc(at.n):'&nbsp;')+'</h1><p>&nbsp;</p></section><section class="c17"></section></div>';
+      window.MXShown={k:'day',at:performance.now()};return;
+    }
     document.getElementById('main').innerHTML=p.main;document.getElementById('bottom-nav').innerHTML=p.nav;document.body.className=p.body;const bar=document.getElementById('topbar'),seal=bar.querySelector('.avatar-btn');if(p.pill&&seal)seal.insertAdjacentHTML('beforebegin',p.pill);
     const hold=e=>{const b=e.target.closest?.('button');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(window.MXFirst)window.MXFirst.tap={data:{...b.dataset},at:Date.now()};};
-    window.addEventListener('click',hold,true);window.MXFirst={tap:null,off:()=>window.removeEventListener('click',hold,true)};setTimeout(()=>window.MXFirst?.off(),10000);
+    window.addEventListener('click',hold,true);window.MXShown={k:'pic',at:performance.now()};window.MXFirst={tap:null,off:()=>window.removeEventListener('click',hold,true)};setTimeout(()=>window.MXFirst?.off(),10000);
   }catch{}
 }
 async function hydrate(){
