@@ -58,6 +58,15 @@ function settleCopies(all){
   for(const x of all||[])if(big(x.k)&&!cache.has(x.k))cache.set(x.k,x.v);
   if(can&&ls)for(let i=ls.length-1;i>=0;i--){const k=ls.key(i);if(k&&big(k)){const v=ls.getItem(k);cache.set(k,v);put(k,v);}}
 }
+/* The last picture of the first screen, until the app is ready. Only if nothing was saved since, and only today's and this version's. */
+function picture(){
+  try{const raw=ls?.getItem('motion-first'),ok=ls?.getItem('motion-first-ok'),m=parse(read(MARK));if(!raw||!m||String(m.seq)!==ok)return;const p=parse(raw),n=new Date(),day=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+    if(!p||p.v!==document.documentElement.dataset.version||p.d!==day)return;
+    document.getElementById('main').innerHTML=p.main;document.getElementById('bottom-nav').innerHTML=p.nav;document.body.className=p.body;const bar=document.getElementById('topbar'),seal=bar.querySelector('.avatar-btn');if(p.pill&&seal)seal.insertAdjacentHTML('beforebegin',p.pill);
+    const hold=e=>{const b=e.target.closest?.('button');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(window.MXFirst)window.MXFirst.tap={data:{...b.dataset},at:Date.now()};};
+    window.addEventListener('click',hold,true);window.MXFirst={tap:null,off:()=>window.removeEventListener('click',hold,true)};setTimeout(()=>window.MXFirst?.off(),10000);
+  }catch{}
+}
 async function hydrate(){
   const raw=read(KEY);mark=parse(read(MARK));const known=raw!==null&&!!mark&&mark.sig===sig(raw);
   /* The usual case: the small store is known to hold the last write, so the app starts at once and the large store follows. */
@@ -89,7 +98,7 @@ window.MXData={store,onfail:null,failed:false,lost:false,async info(){
 window.addEventListener('storage',e=>{if(e.key===MARK&&mark?.full){const m=parse(e.newValue);if(m&&m.tab!==TAB)window.dispatchEvent(new StorageEvent('storage',{key:KEY}));}});
 document.addEventListener('visibilitychange',()=>{if(!leaving)flush();});let leaving=false;window.addEventListener('pagehide',()=>{leaving=true;const d=db;db=null;d?.close();});window.addEventListener('pageshow',e=>{leaving=false;if(e.persisted)flush();});
 const start=()=>{for(const src of next){const s=document.createElement('script');s.src=src;s.async=false;document.body.append(s);}};
-hydrate().then(start,()=>{
+picture();hydrate().then(start,()=>{window.MXFirst?.off();
   const m=document.getElementById('main');m.innerHTML='<section class="boot"><span class="boot-mark">M</span><p>הנתונים במכשיר לא נקראו הפעם. שום דבר לא נמחק ולא השתנה.</p><button type="button" class="primary">ניסיון נוסף</button></section>';m.querySelector('button').addEventListener('click',()=>location.reload());
 });
 })();

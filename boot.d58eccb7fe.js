@@ -1,6 +1,6 @@
 /* Installs new versions by itself. Kept apart from the app, so a faulty version can still be replaced by the next one. */
 (()=>{
-const VERSION='3957cbade4',LABEL='28.3';window.MOTION_VERSION=LABEL+' · '+VERSION;
+const VERSION='a1ba368969',LABEL='29.0';window.MOTION_VERSION=LABEL+' · '+VERSION;
 /* Opened in the middle of a rest: the clock is on the screen at once, and the app fills in the rest around it. */
 try{const r=JSON.parse(localStorage.getItem('motion-rest')||'null'),left=()=>r.e?Math.max(0,r.e-Date.now()):r.l;
   if(r?.o&&left()>0&&left()<=7200000){
